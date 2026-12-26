@@ -88,7 +88,7 @@ window.MODULE_CONTENTS[5] = String.raw`
     </div>
 
     <div class="w-full overflow-x-auto bg-espresso-50 dark:bg-espresso-950 rounded-xl p-3 border border-espresso-200 dark:border-espresso-800">
-      <svg id="normalSvg" viewBox="0 0 600 240" class="w-full min-w-[440px] h-auto"></svg>
+      <svg id="normalSvg" viewBox="0 0 600 240" class="w-full h-auto"></svg>
     </div>
 
     <div class="grid sm:grid-cols-3 gap-3 text-center text-sm">

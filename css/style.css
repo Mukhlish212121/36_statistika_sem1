@@ -1,8 +1,24 @@
 /* Prevent accidental horizontal page scroll while preserving position: sticky */
-html,
-body {
+html {
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Prevent CSS grid & flex items from expanding past viewport on mobile */
+.grid > *,
+.module-section,
+.module-section > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Better touch responsiveness on mobile */
@@ -101,6 +117,7 @@ code {
 
 /* Smooth touch scroll for wide containers (tables & charts) */
 .overflow-x-auto {
+  max-width: 100%;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -109,17 +126,20 @@ code {
   .overflow-x-auto:has(.stat-table)::after {
     content: "← Geser tabel untuk melihat selengkapnya →";
     display: block;
+    position: sticky;
+    left: 0;
+    width: 100%;
     text-align: center;
     font-size: 0.7rem;
     color: #8F715B;
     padding: 0.4rem 0.5rem;
-    background-color: rgba(243, 236, 226, 0.55);
+    background-color: rgba(243, 236, 226, 0.75);
     border-top: 1px dashed #D4C3B2;
   }
 
   .dark .overflow-x-auto:has(.stat-table)::after {
     color: #B59B84;
-    background-color: rgba(51, 36, 27, 0.55);
+    background-color: rgba(51, 36, 27, 0.75);
     border-top-color: #4F392C;
   }
 }

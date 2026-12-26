@@ -65,7 +65,7 @@ window.MODULE_CONTENTS[6] = String.raw`
       </div>
     </div>
     <div class="w-full overflow-x-auto bg-espresso-50 dark:bg-espresso-950 rounded-xl p-3 border border-espresso-200 dark:border-espresso-800">
-      <svg id="regSvg" viewBox="0 0 600 280" class="w-full min-w-[440px] h-auto"></svg>
+      <svg id="regSvg" viewBox="0 0 600 280" class="w-full h-auto"></svg>
     </div>
   </div>
 

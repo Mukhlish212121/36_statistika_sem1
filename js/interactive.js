@@ -21,7 +21,7 @@ function renderMod2Chart(type) {
   ];
   const W = 560, H = 220, padL = 45, padB = 35, padT = 20, padR = 20;
   const plotW = W - padL - padR, plotH = H - padT - padB;
-  let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[440px] h-auto">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
   svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#9ca3af" stroke-width="1.5"/>`;
   svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#9ca3af" stroke-width="1.5"/>`;
 
