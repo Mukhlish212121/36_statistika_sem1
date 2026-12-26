@@ -1,0 +1,26 @@
+// Data Bank Rumus Statistika Dasar (Modul 9)
+const formulas = [
+  { cat: 'deskriptif', name: 'Aturan Sturges', f: '$k = 1 + 3,3 \\log n$', use: 'Menentukan banyak kelas interval' },
+  { cat: 'deskriptif', name: 'Mean Berkelompok', f: '$\\bar{x} = \\frac{\\sum x_i f_i}{\\sum f_i}$', use: 'Rata-rata data berkelompok' },
+  { cat: 'deskriptif', name: 'Modus Berkelompok', f: '$Mo = b + p\\left(\\frac{b_1}{b_1+b_2}\\right)$', use: 'Nilai paling sering muncul' },
+  { cat: 'deskriptif', name: 'Median Berkelompok', f: '$Me = b + p\\left(\\frac{\\frac{1}{2}n - F}{f}\\right)$', use: 'Nilai tengah data berkelompok' },
+  { cat: 'deskriptif', name: 'Simpangan Baku Sampel', f: '$S = \\sqrt{\\frac{\\sum(x_i - \\bar{x})^2}{n-1}}$', use: 'Ukuran penyebaran sampel' },
+  { cat: 'zscore', name: 'Z-Score Sampel', f: '$Z = \\frac{X - \\bar{X}}{s}$', use: 'Standarisasi data sampel' },
+  { cat: 'zscore', name: 'Z-Score Populasi', f: '$Z = \\frac{X - \\mu}{\\sigma}$', use: 'Standarisasi data populasi' },
+  { cat: 'zscore', name: 'Nilai Mentah dari Z', f: '$X = \\bar{X} + Z \\cdot s$', use: 'Mengembalikan Z ke skor asli' },
+  { cat: 'zscore', name: 'Transformasi T-Score', f: '$T = 50 + 10Z$', use: 'Skor baku selalu positif' },
+  { cat: 'probabilitas', name: 'Distribusi Binomial', f: '$b(x;n,p) = \\binom{n}{x}p^x q^{n-x}$', use: 'Peluang $x$ sukses dari $n$ percobaan' },
+  { cat: 'probabilitas', name: 'Distribusi Hipergeometris', f: '$P(r) = \\frac{C^R_r \\cdot C^{N-R}_{n-r}}{C^N_n}$', use: 'Sampling tanpa pengembalian ($n \\ge 0,05N$)' },
+  { cat: 'probabilitas', name: 'Distribusi Poisson', f: '$P(x;\\mu) = \\frac{\\mu^x e^{-\\mu}}{x!}$', use: 'Kejadian jarang ($n>20, p<0,05$)' },
+  { cat: 'probabilitas', name: 'Peluang Normal Antara', f: '$P(a<X<b) = P(Z<z_2) - P(Z<z_1)$', use: 'Luas area di antara dua batas' },
+  { cat: 'regresi', name: 'Regresi Linear Sederhana', f: '$\\hat{Y} = a + bX$', use: 'Prediksi variabel terikat $Y$' },
+  { cat: 'regresi', name: 'Gradien Regresi (b)', f: '$b = \\frac{n\\sum XY - (\\sum X)(\\sum Y)}{n\\sum X^2 - (\\sum X)^2}$', use: 'Kemiringan garis regresi' },
+  { cat: 'regresi', name: 'Galat Baku Estimasi', f: '$S_e = \\sqrt{\\frac{\\sum(Y-\\hat{Y})^2}{n-2}}$', use: 'Rata-rata error prediksi regresi' },
+  { cat: 'regresi', name: 'Korelasi Pearson (r)', f: '$r = \\frac{\\sum xy}{\\sqrt{\\sum x^2 \\cdot \\sum y^2}}$', use: 'Keeratan hubungan interval/rasio' },
+  { cat: 'regresi', name: 'Koefisien Determinasi', f: '$R^2 = r^2 \\times 100\\%$', use: 'Persentase kontribusi $X$ ke $Y$' },
+  { cat: 'regresi', name: 'Rank Spearman', f: '$r_s = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$', use: 'Korelasi data ordinal/peringkat' },
+  { cat: 'inferensial', name: 'Uji-t Signifikansi r', f: '$t = \\frac{r\\sqrt{n-2}}{\\sqrt{1-r^2}}$', use: 'Uji signifikansi korelasi' },
+  { cat: 'inferensial', name: 'Chi-Square Normalitas', f: '$X^2 = \\sum\\frac{(O_i - E_i)^2}{E_i}$', use: 'Uji normalitas data berkelompok' },
+  { cat: 'inferensial', name: 'Uji F Homogenitas', f: '$F = \\frac{S^2_{\\text{besar}}}{S^2_{\\text{kecil}}}$', use: 'Homogenitas varians 2 kelompok' },
+  { cat: 'inferensial', name: 'Paired Sample t-Test', f: '$t = \\frac{\\sum d_i}{\\sqrt{\\frac{N\\sum d_i^2 - (\\sum d_i)^2}{N-1}}}$', use: 'Uji beda pre-test & post-test' }
+];

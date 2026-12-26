@@ -1,0 +1,182 @@
+/* Prevent accidental horizontal page scroll while preserving position: sticky */
+html,
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Better touch responsiveness on mobile */
+button,
+a,
+input,
+select,
+label {
+  touch-action: manipulation;
+}
+
+/* Safe-area padding for notched mobile devices */
+.safe-top {
+  padding-top: max(0.625rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Prevent iOS Safari auto-zoom on form controls */
+@media (max-width: 639px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Custom scrollbar & smooth transitions */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4C3B2;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4F392C;
+}
+
+/* Module transition */
+.module-section {
+  display: none;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.module-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Inline code wrapping on small screens */
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 0.85em;
+}
+
+/* KaTeX overflow protection on mobile */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0;
+  max-width: 100%;
+}
+
+.katex {
+  font-size: 1.02em;
+}
+
+@media (max-width: 639px) {
+  .katex {
+    font-size: 0.94em;
+  }
+}
+
+/* Smooth touch scroll for wide containers (tables & charts) */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Subtle mobile scroll hint under tables */
+@media (max-width: 639px) {
+  .overflow-x-auto:has(.stat-table)::after {
+    content: "← Geser tabel untuk melihat selengkapnya →";
+    display: block;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #8F715B;
+    padding: 0.4rem 0.5rem;
+    background-color: rgba(243, 236, 226, 0.55);
+    border-top: 1px dashed #D4C3B2;
+  }
+
+  .dark .overflow-x-auto:has(.stat-table)::after {
+    color: #B59B84;
+    background-color: rgba(51, 36, 27, 0.55);
+    border-top-color: #4F392C;
+  }
+}
+
+/* Styled academic tables */
+.stat-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.stat-table th {
+  background-color: #F3ECE2;
+  color: #33241B;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #D4C3B2;
+  white-space: nowrap;
+}
+
+.dark .stat-table th {
+  background-color: #33241B;
+  color: #F5EFE8;
+  border-bottom: 2px solid #4F392C;
+}
+
+.stat-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #E7DDD1;
+}
+
+.dark .stat-table td {
+  border-bottom: 1px solid #3B2D25;
+}
+
+.stat-table tr:last-child td {
+  border-bottom: none;
+}
+
+.stat-table tr.total-row {
+  background-color: #FAF7F2;
+  font-weight: 700;
+}
+
+.dark .stat-table tr.total-row {
+  background-color: #2B2019;
+}
+
+@media (max-width: 639px) {
+  .stat-table {
+    font-size: 0.82rem;
+  }
+
+  .stat-table th,
+  .stat-table td {
+    padding: 0.55rem 0.7rem;
+  }
+}
