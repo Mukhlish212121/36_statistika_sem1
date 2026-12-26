@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar Statistika Dasar</title>
+
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            espresso: {
+              50: '#FAF7F2',
+              100: '#F3ECE2',
+              200: '#E7DDD1',
+              300: '#D4C3B2',
+              400: '#B59B84',
+              500: '#8F715B',
+              600: '#6E523F',
+              700: '#4F392C',
+              800: '#33241B',
+              900: '#231A15',
+              950: '#18120E',
+            },
+            amberwarm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Prevent accidental horizontal scroll on mobile */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D4C3B2; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #4F392C; }
+
+    .module-section { display: none; animation: fadeIn 0.3s ease-out; }
+    .module-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KaTeX overflow protection on mobile */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 8px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Mobile-friendly responsive table container */
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    /* Styled academic tables */
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    @media (min-width: 640px) {
+      .stat-table { font-size: 0.9rem; }
+    }
+    .stat-table th {
+      background-color: #F3ECE2;
+      color: #33241B;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid #D4C3B2;
+    }
+    .dark .stat-table th {
+      background-color: #33241B;
+      color: #F5EFE8;
+      border-bottom: 2px solid #4F392C;
+    }
+    .stat-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid #E7DDD1;
+    }
+    .dark .stat-table td {
+      border-bottom: 1px solid #3B2D25;
+    }
+    .stat-table tr:last-child td { border-bottom: none; }
+    .stat-table tr.total-row {
+      background-color: #FAF7F2;
+      font-weight: 700;
+    }
+    .dark .stat-table tr.total-row {
+      background-color: #2B2019;
+    }
+  </style>
+</head>
+<body class="bg-espresso-50 text-espresso-900 dark:bg-espresso-950 dark:text-espresso-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Mobile Header (< 1024px) -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 dark:bg-espresso-900/95 backdrop-blur border-b border-espresso-200 dark:border-espresso-800 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+    <button id="mobileMenuBtn" class="w-11 h-11 shrink-0 flex items-center justify-center rounded-xl text-espresso-800 dark:text-espresso-100 hover:bg-espresso-100 dark:hover:bg-espresso-800 active:scale-95 transition" aria-label="Buka Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="min-w-0 flex-1 text-center">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-amberwarm-600 dark:text-amber-400 leading-none">Statistika Dasar</div>
+      <div id="mobileHeaderTitle" class="font-serif font-bold text-sm text-espresso-900 dark:text-white truncate mt-0.5">1. Pengantar, Skala Data &amp; Sigma</div>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <button id="mobileSearchBtn" class="w-11 h-11 flex items-center justify-center rounded-xl text-espresso-700 dark:text-espresso-200 hover:bg-espresso-100 dark:hover:bg-espresso-800 active:scale-95 transition" aria-label="Pencarian Cepat">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button id="themeToggleMobile" class="w-11 h-11 flex items-center justify-center rounded-xl text-espresso-700 dark:text-amber-400 hover:bg-espresso-100 dark:hover:bg-espresso-800 active:scale-95 transition" aria-label="Ganti Tema">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-80 bg-white dark:bg-espresso-900 border-r border-espresso-200 dark:border-espresso-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      <!-- Brand & Theme Toggle -->
+      <div class="p-5 border-b border-espresso-200 dark:border-espresso-800 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberwarm-600 dark:text-amber-400">Pendidikan Matematika</span>
+          <h1 class="font-serif font-bold text-lg text-espresso-900 dark:text-white leading-tight">Portal Statistika Dasar</h1>
+        </div>
+        <button id="themeToggleDesktop" class="hidden lg:flex p-2 rounded-xl bg-espresso-100 dark:bg-espresso-800 text-espresso-800 dark:text-amber-400 hover:bg-espresso-200 dark:hover:bg-espresso-700 transition" title="Ganti Tema Light/Dark">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button onclick="closeMobileMenu()" class="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl text-espresso-600 dark:text-espresso-300 hover:bg-espresso-100 dark:hover:bg-espresso-800" aria-label="Tutup Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="px-5 py-3.5 bg-espresso-50/70 dark:bg-espresso-950/50 border-b border-espresso-200 dark:border-espresso-800">
+        <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+          <span class="text-espresso-700 dark:text-espresso-300">Progres Belajar</span>
+          <span id="progressText" class="text-amberwarm-600 dark:text-amber-400">0 / 9 Modul (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-espresso-200 dark:bg-espresso-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-amberwarm-600 dark:bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Quick Search -->
+      <div class="p-4 border-b border-espresso-200 dark:border-espresso-800 relative">
+        <div class="relative">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-espresso-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Cari topik, rumus, istilah..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:ring-2 focus:ring-amberwarm-500 text-espresso-900 dark:text-espresso-100 placeholder-espresso-400" />
+        </div>
+        <div id="searchResults" class="hidden absolute left-4 right-4 top-14 bg-white dark:bg-espresso-900 border border-espresso-200 dark:border-espresso-700 rounded-xl shadow-xl max-h-64 overflow-y-auto z-50 divide-y divide-espresso-100 dark:divide-espresso-800"></div>
+      </div>
+
+      <!-- Module List -->
+      <nav id="moduleNav" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Populated by JS -->
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 pt-6 pb-28 lg:py-10">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- ========================================================= -->
+        <!-- MODUL 1 -->
+        <!-- ========================================================= -->
+        <section id="modul-1" class="module-section active space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 1 • PERTEMUAN 1</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Pengantar Statistika, Skala Data, Pembulatan &amp; Notasi Sigma</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Fondasi utama sebelum menganalisis data: memahami hakikat statistika, membedakan skala pengukuran, aturan pembulatan baku, serta manipulasi matematis menggunakan Notasi Sigma.</p>
+          </div>
+
+          <!-- 1.1 Pengertian -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">1.1 Pengertian Statistika vs Statistik</h3>
+            <p class="leading-relaxed">Secara etimologi, kata <strong>Statistika</strong> berasal dari bahasa Latin <em>status</em> dan bahasa Inggris <em>state</em> yang berarti <strong>negara</strong> atau kesatuan politik. Pada mulanya, statistika digunakan semata-mata untuk melayani keperluan administrasi negara, seperti sensus penduduk, pencatatan pajak, dan catatan kekayaan negara.</p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-1">Statistika (Ilmunya)</h4>
+                <p class="text-sm leading-relaxed">Ilmu pengetahuan yang mempelajari metode dan prosedur tentang bagaimana cara <strong>mengumpulkan, mengolah, menganalisis, dan menginterpretasikan data</strong> sehingga dapat disajikan menjadi informasi yang berguna untuk pengambilan keputusan.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-1">Statistik (Datanya)</h4>
+                <p class="text-sm leading-relaxed">Kumpulan fakta yang berbentuk angka yang disusun dalam bentuk daftar atau tabel yang menggambarkan suatu persoalan (contoh: statistik kependudukan, statistik nilai UAS). Dalam inferensial, statistik juga berarti ukuran yang dihitung dari sampel.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amberwarm-600 text-sm">
+              <strong>Mengapa konsep ini penting?</strong> Memahami perbedaan statistika dan statistik membantu kita menyadari bahwa belajar statistika bukan sekadar menghafal angka, melainkan menguasai <em>cara berpikir ilmiah berbasis data</em>.
+            </div>
+          </div>
+
+          <!-- 1.2 Penggolongan & Populasi Sampel -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">1.2 Penggolongan Statistika, Peranan, Populasi &amp; Sampel</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-espresso-900 dark:text-white mb-1">1. Statistika Deskriptif</h4>
+                <p class="text-sm text-espresso-700 dark:text-espresso-300 leading-relaxed">Membahas cara pengumpulan, penyederhanaan, peringkasan, dan penyajian data (tabel, grafik, ukuran pemusatan, dan penyebaran) <strong>tanpa menarik kesimpulan umum</strong> di luar data yang diamati.</p>
+              </div>
+              <div class="p-4 rounded-xl border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-espresso-900 dark:text-white mb-1">2. Statistika Inferensial (Induktif)</h4>
+                <p class="text-sm text-espresso-700 dark:text-espresso-300 leading-relaxed">Membahas cara menganalisis sebagian data (sampel) untuk melakukan <strong>estimasi parameter, peramalan, dan pengujian hipotesis</strong> guna menarik kesimpulan umum mengenai keseluruhan populasi.</p>
+              </div>
+              <div class="p-4 rounded-xl border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-espresso-900 dark:text-white mb-1">3. Statistika Parametrik</h4>
+                <p class="text-sm text-espresso-700 dark:text-espresso-300 leading-relaxed">Mempertimbangkan nilai parameter populasi. Mempersyaratkan <strong>data berskala Interval atau Rasio</strong> serta memenuhi asumsi <strong>berdistribusi normal</strong> (dan homogen untuk komparasi).</p>
+              </div>
+              <div class="p-4 rounded-xl border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-espresso-900 dark:text-white mb-1">4. Statistika Non-Parametrik</h4>
+                <p class="text-sm text-espresso-700 dark:text-espresso-300 leading-relaxed">Disebut juga <em>statistika bebas sebaran</em>. Digunakan saat data <strong>tidak berdistribusi normal</strong>, ukuran sampel terlalu kecil, atau data berskala <strong>Nominal dan Ordinal</strong>.</p>
+              </div>
+            </div>
+            <div class="space-y-2 text-sm leading-relaxed">
+              <p><strong>Populasi vs Sampel:</strong> <strong>Populasi</strong> adalah totalitas semua nilai yang mungkin, hasil menghitung maupun pengukuran kuantitatif/kualitatif dari kumpulan lengkap objek yang ingin dipelajari sifatnya. <strong>Sampel</strong> adalah sebagian anggota yang diambil dari populasi (secara representatif) untuk diteliti.</p>
+              <p><strong>Peranan Statistika dalam Penelitian:</strong> Sebagai alat bantu pengumpulan dan pengolahan data, meningkatkan efisiensi kerja berpikir, meringkas data kompleks menjadi sederhana, memberikan dasar peramalan masa depan, serta menguji faktor kausal dan perbedaan antar kelompok secara objektif.</p>
+            </div>
+          </div>
+
+          <!-- 1.3 Macam Data & 4 Skala -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">1.3 Macam Data &amp; 4 Skala Pengukuran</h3>
+            <p class="text-sm leading-relaxed">Berdasarkan sifatnya, data terbagi menjadi <strong>Data Kualitatif</strong> (berbentuk kategori/lukisan kualitas objek) dan <strong>Data Kuantitatif</strong> (berbentuk bilangan), yang terdiri dari <strong>Diskrit</strong> (hasil menghitung/mencacah, bilangan bulat) dan <strong>Kontinu</strong> (hasil mengukur, bisa berupa pecahan/desimal).</p>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead>
+                  <tr>
+                    <th>Skala Data</th>
+                    <th>Kategori / Label</th>
+                    <th>Urutan / Peringkat</th>
+                    <th>Jarak Sama</th>
+                    <th>Nol Mutlak</th>
+                    <th>Contoh Konkret</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-amberwarm-700 dark:text-amber-400">1. Nominal</td>
+                    <td>Ya</td><td>Tidak</td><td>Tidak</td><td>Tidak</td>
+                    <td>Jenis kelamin, agama, kode prodi, golongan darah</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-amberwarm-700 dark:text-amber-400">2. Ordinal</td>
+                    <td>Ya</td><td>Ya</td><td>Tidak</td><td>Tidak</td>
+                    <td>Juara 1-2-3, tingkat kepuasan (sangat puas–tidak puas), pendidikan</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-amberwarm-700 dark:text-amber-400">3. Interval</td>
+                    <td>Ya</td><td>Ya</td><td>Ya</td><td>Tidak</td>
+                    <td>Suhu Celcius/Fahrenheit ($0^\circ\text{C}$ bukan berarti tidak ada suhu), skor IQ, tahun kalender</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-amberwarm-700 dark:text-amber-400">4. Rasio</td>
+                    <td>Ya</td><td>Ya</td><td>Ya</td><td><strong>Ya</strong></td>
+                    <td>Tinggi badan, berat badan, lama belajar (jam), jumlah uang (0 berarti kosong mutlak)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 1.4 Aturan Pembulatan -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">1.4 Aturan Pembulatan Angka Baku</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed">
+              <li><strong>Aturan 1:</strong> Jika angka terkiri yang harus dihilangkan adalah <strong>4 atau kurang</strong> (0, 1, 2, 3, 4), maka angka terkanan yang mendahuluinya <strong>tidak berubah (tetap)</strong>.</li>
+              <li><strong>Aturan 2:</strong> Jika angka terkiri yang harus dihilangkan adalah <strong>lebih dari 5</strong>, atau <strong>5 diikuti oleh angka bukan nol</strong>, maka angka terkanan yang mendahuluinya <strong>bertambah satu</strong>.</li>
+              <li><strong>Aturan 3 (Aturan Genap-Ganjil):</strong> Jika angka terkiri yang harus dihilangkan <strong>hanya angka 5</strong> atau <strong>5 diikuti oleh angka nol belaka</strong>, maka angka terkanan yang mendahuluinya <strong>tetap jika ia genap</strong>, dan <strong>bertambah satu jika ia ganjil</strong>.</li>
+            </ol>
+
+            <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-semibold text-sm">Latihan: Bulatkan ke bilangan bulat terdekat: 29,49 ; 600,51 ; 38,50 ; 47,5</p>
+                <button onclick="toggleDetail('sol-m1-round')" class="shrink-0 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amberwarm-600 text-white hover:bg-amberwarm-700 transition">Tampilkan Pembahasan</button>
+              </div>
+              <div id="sol-m1-round" class="hidden mt-4 pt-3 border-t border-espresso-200 dark:border-espresso-800 text-sm space-y-1.5">
+                <p>• $29,49 \rightarrow \mathbf{29}$ (angka terkiri yang dihilangkan adalah 4 $\le$ 4, sehingga 9 tetap).</p>
+                <p>• $600,51 \rightarrow \mathbf{601}$ (angka terkiri adalah 5 diikuti angka bukan nol yaitu 1, sehingga 0 bertambah satu).</p>
+                <p>• $38,50 \rightarrow \mathbf{38}$ (angka 5 diikuti nol belaka; angka sebelumnya 8 adalah <strong>genap</strong>, maka tetap).</p>
+                <p>• $47,5 \rightarrow \mathbf{48}$ (hanya angka 5; angka sebelumnya 7 adalah <strong>ganjil</strong>, maka bertambah satu).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.5 Notasi Sigma -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">1.5 Notasi Sigma ($\Sigma$) &amp; Rumus Jumlah Khusus</h3>
+            <p class="text-sm leading-relaxed">Notasi $\sum_{i=1}^{n} a_i = a_1 + a_2 + \dots + a_n$ adalah cara kompak untuk menuliskan penjumlahan beruntun dengan $i$ sebagai indeks penjumlahan (lambang indeks boleh diganti $j$ atau $k$ tanpa mengubah hasil).</p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-sm text-amberwarm-700 dark:text-amber-400">3 Sifat Kelinearan Sigma</h4>
+                <div class="text-sm">
+                  $$\sum_{i=1}^{n} c \cdot a_i = c \sum_{i=1}^{n} a_i$$
+                  $$\sum_{i=1}^{n} (a_i + b_i) = \sum_{i=1}^{n} a_i + \sum_{i=1}^{n} b_i$$
+                  $$\sum_{i=1}^{n} (a_i - b_i) = \sum_{i=1}^{n} a_i - \sum_{i=1}^{n} b_i$$
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-sm text-amberwarm-700 dark:text-amber-400">3 Rumus Jumlah Khusus</h4>
+                <div class="text-sm">
+                  $$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$
+                  $$\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}$$
+                  $$\sum_{i=1}^{n} i^3 = \left[\frac{n(n+1)}{2}\right]^2$$
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-semibold text-sm">Latihan Soal Notasi Sigma &amp; Sigma Rangkap</p>
+                <button onclick="toggleDetail('sol-m1-sigma')" class="shrink-0 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amberwarm-600 text-white hover:bg-amberwarm-700 transition">Tampilkan Pembahasan</button>
+              </div>
+              <div id="sol-m1-sigma" class="hidden pt-3 border-t border-espresso-200 dark:border-espresso-800 text-sm space-y-4">
+                <div>
+                  <p class="font-semibold">1. Hitung $\sum_{i=1}^{10} i^2 + \sum_{i=1}^{5} 3i$</p>
+                  <p>$\sum_{i=1}^{10} i^2 = \frac{10(11)(21)}{6} = \frac{2310}{6} = 385$</p>
+                  <p>$\sum_{i=1}^{5} 3i = 3 \sum_{i=1}^{5} i = 3 \cdot \frac{5(6)}{2} = 3(15) = 45$</p>
+                  <p class="font-bold text-amberwarm-700 dark:text-amber-400">Total = $385 + 45 = 430$.</p>
+                </div>
+                <div>
+                  <p class="font-semibold">2. Hitung $\sum_{k=1}^{6} (3k - k^2)$</p>
+                  <p>$= 3\sum_{k=1}^{6} k - \sum_{k=1}^{6} k^2 = 3\left(\frac{6 \cdot 7}{2}\right) - \frac{6 \cdot 7 \cdot 13}{6} = 3(21) - 91 = 63 - 91 = \mathbf{-28}$.</p>
+                </div>
+                <div>
+                  <p class="font-semibold">3. Jabarkan Sigma Rangkap $\sum_{j=1}^{4} \sum_{i=1}^{2} a_i b_j$</p>
+                  <p>Kerjakan sigma dalam ($i=1,2$) untuk setiap nilai $j=1,2,3,4$:</p>
+                  <p>$= (a_1 b_1 + a_2 b_1) + (a_1 b_2 + a_2 b_2) + (a_1 b_3 + a_2 b_3) + (a_1 b_4 + a_2 b_4)$.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-500 text-sm">
+              <strong>Catatan Penting &amp; Jebakan Ujian:</strong> Jangan salah membulatkan $38,50$ menjadi $39$! Dalam aturan statistika baku, angka 5 persis (atau diikuti nol) dibulatkan ke <strong>bilangan genap terdekat</strong> agar tidak menimbulkan bias pembulatan ke atas saat menjumlahkan ratusan data.
+            </div>
+          </div>
+
+          <!-- Footer Nav -->
+          <div class="module-footer" data-module="1"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 2 -->
+        <!-- ========================================================= -->
+        <section id="modul-2" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 2 • PERTEMUAN 2 &amp; 3</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Statistika Deskriptif: Distribusi Frekuensi &amp; Penyajian Grafik</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Mengelompokkan data mentah yang banyak menjadi tabel distribusi frekuensi yang rapi serta menyajikannya dalam bentuk Histogram, Poligon, Diagram Lingkaran, dan Ogive.</p>
+          </div>
+
+          <!-- 2.1 Cara Menyusun -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">2.1 Langkah Sistematis Menyusun Tabel Distribusi Frekuensi</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed">
+              <li><strong>Urutkan data</strong> dari nilai terkecil hingga terbesar agar mudah mengamati sebaran.</li>
+              <li><strong>Tentukan Rentang (Range):</strong> $R = X_{\max} - X_{\min}$.</li>
+              <li><strong>Tentukan Banyak Kelas Interval ($k$):</strong> Bisa memilih $5 - 20$ kelas, atau secara baku menggunakan <strong>Aturan Sturges</strong>:
+                $$k = 1 + 3,3 \log n$$
+              </li>
+              <li><strong>Tentukan Panjang Kelas Interval ($p$):</strong> $p = \frac{R}{k}$ (dibulatkan ke atas agar seluruh data tercakup).</li>
+              <li><strong>Pilih Ujung Bawah Kelas Pertama:</strong> Ambil data terkecil ($X_{\min}$), atau bilangan lebih kecil dari $X_{\min}$ dengan selisih kurang dari panjang kelas $p$.</li>
+            </ol>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm">
+              <div class="p-3.5 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>Ujung/Tepi Bawah ($TB$) &amp; Atas ($TA$):</strong> Bilangan paling kiri dan kanan pada penulisan interval kelas (misal pada 16–18: $TB=16, TA=18$).
+              </div>
+              <div class="p-3.5 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>Batas Bawah &amp; Batas Atas (Nilai Nyata):</strong> $\text{Batas Bawah} = TB - 0,5$ dan $\text{Batas Atas} = TA + 0,5$ (untuk data bilangan bulat).
+              </div>
+              <div class="p-3.5 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>Titik Tengah ($x_i$):</strong> $x_i = \frac{TB + TA}{2}$ (mewakili seluruh data dalam kelas tersebut).
+              </div>
+              <div class="p-3.5 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>Panjang Kelas ($p$):</strong> Selisih ujung bawah dua kelas berurutan ($TB_{i+1} - TB_i$) atau $\text{Batas Atas} - \text{Batas Bawah}$.
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.2 Tabel Frekuensi n=36 -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">2.2 Contoh Lengkap: Distribusi Frekuensi, Relatif &amp; Kumulatif ($n = 36$)</h3>
+            <p class="text-sm leading-relaxed">Dari data $n = 36$ (rentang 16 s.d. 33), dengan Aturan Sturges $k = 1 + 3,3 \log(36) \approx 6,13 \rightarrow 6$ kelas dan $p = 3$, diperoleh tabel lengkap berikut:</p>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead>
+                  <tr>
+                    <th>Interval Kelas</th>
+                    <th>Batas Nyata</th>
+                    <th>Titik Tengah ($x_i$)</th>
+                    <th>Frekuensi ($f_i$)</th>
+                    <th>Frek. Relatif (%)</th>
+                    <th>$f_{\text{kum}}$ Kurang Dari</th>
+                    <th>$f_{\text{kum}}$ Lebih Dari</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>16 – 18</td><td>15,5 – 18,5</td><td>17</td><td>2</td><td>5,56%</td><td>$&lt; 18,5 \rightarrow 2$</td><td>$\ge 15,5 \rightarrow 36$</td></tr>
+                  <tr><td>19 – 21</td><td>18,5 – 21,5</td><td>20</td><td>6</td><td>16,67%</td><td>$&lt; 21,5 \rightarrow 8$</td><td>$\ge 18,5 \rightarrow 34$</td></tr>
+                  <tr><td>22 – 24</td><td>21,5 – 24,5</td><td>23</td><td>7</td><td>19,44%</td><td>$&lt; 24,5 \rightarrow 15$</td><td>$\ge 21,5 \rightarrow 28$</td></tr>
+                  <tr><td>25 – 27</td><td>24,5 – 27,5</td><td>26</td><td>11</td><td>30,56%</td><td>$&lt; 27,5 \rightarrow 26$</td><td>$\ge 24,5 \rightarrow 21$</td></tr>
+                  <tr><td>28 – 30</td><td>27,5 – 30,5</td><td>29</td><td>6</td><td>16,67%</td><td>$&lt; 30,5 \rightarrow 32$</td><td>$\ge 27,5 \rightarrow 10$</td></tr>
+                  <tr><td>31 – 33</td><td>30,5 – 33,5</td><td>32</td><td>4</td><td>11,11%</td><td>$&lt; 33,5 \rightarrow 36$</td><td>$\ge 30,5 \rightarrow 4$</td></tr>
+                  <tr class="total-row"><td colspan="3">Jumlah ($\Sigma$)</td><td>36</td><td>100,00%</td><td>($&lt; 15,5 \rightarrow 0$)</td><td>($\ge 33,5 \rightarrow 0$)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2.3 Visualisasi SVG Interaktif -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">2.3 Visualisasi Grafik Interaktif ($n = 50$)</h3>
+                <p class="text-xs text-espresso-500 dark:text-espresso-400 mt-1">Data: 13–15 (6), 16–18 (15), 19–21 (7), 22–24 (7), 25–27 (11), 28–30 (4).</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="renderMod2Chart('histogram')" id="btn-m2-histogram" class="m2-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white">Histogram</button>
+                <button onclick="renderMod2Chart('poligon')" id="btn-m2-poligon" class="m2-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800 text-espresso-700 dark:text-espresso-200">Poligon</button>
+                <button onclick="renderMod2Chart('ogive')" id="btn-m2-ogive" class="m2-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800 text-espresso-700 dark:text-espresso-200">Ogive (+ &amp; −)</button>
+              </div>
+            </div>
+            <div id="mod2ChartContainer" class="w-full overflow-x-auto bg-espresso-50 dark:bg-espresso-950 rounded-xl p-4 border border-espresso-200 dark:border-espresso-800"></div>
+            <p id="mod2ChartCaption" class="text-xs text-espresso-600 dark:text-espresso-400 italic"></p>
+
+            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-600 text-sm space-y-1">
+              <strong class="text-emerald-800 dark:text-emerald-300">Panduan Praktis Microsoft Excel:</strong>
+              <p>• <strong>Logaritma Sturges:</strong> <code>=1 + 3.3*LOG10(36)</code> &nbsp;|&nbsp; <strong>Frekuensi Relatif:</strong> <code>=B2/$B$8</code> lalu format <em>Percentage</em>.</p>
+              <p>• <strong>Grafik:</strong> Blok tabel frekuensi $\rightarrow$ menu <em>Insert</em> $\rightarrow$ pilih <em>Column</em> (Histogram, atur <em>Gap Width = 0%</em>), <em>Line</em> (Poligon &amp; Ogive), atau <em>Pie</em> (Diagram Lingkaran).</p>
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="2"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 3 -->
+        <!-- ========================================================= -->
+        <section id="modul-3" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 3 • PERTEMUAN 3–7</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Ukuran Gejala Pusat, Ukuran Letak &amp; Ukuran Penyebaran</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Memahami di mana data memusat (Mean, Median, Modus), posisi relatif data (Kuartil, Desil, Persentil), serta seberapa menyebar data tersebut (Dispersi).</p>
+          </div>
+
+          <!-- 3.1 Gejala Pusat -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">3.1 Ukuran Gejala Pusat &amp; 5 Sifat Rata-Rata</h3>
+            <div class="grid sm:grid-cols-3 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-2">Rata-Rata ($\bar{x}$)</h4>
+                <p>Tunggal: $\bar{x} = \frac{\sum x_i}{n}$</p>
+                <p class="mt-1">Berkelompok: $\bar{x} = \frac{\sum x_i f_i}{\sum f_i}$</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-2">Modus ($Mo$)</h4>
+                <p>Data paling sering muncul.</p>
+                <p class="mt-1">$$Mo = b + p\left(\frac{b_1}{b_1 + b_2}\right)$$</p>
+                <p class="text-xs text-espresso-500">$b$: batas bawah kelas modus; $b_1$: selisih frek. dgn kelas sebelumnya; $b_2$: selisih dgn sesudahnya.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-2">Median ($Me$)</h4>
+                <p>Nilai tengah data terurut.</p>
+                <p class="mt-1">$$Me = b + p\left(\frac{\frac{1}{2}n - F}{f}\right)$$</p>
+                <p class="text-xs text-espresso-500">$F$: frek. kumulatif sebelum kelas median; $f$: frek. kelas median.</p>
+              </div>
+            </div>
+            <div class="space-y-1.5 text-sm leading-relaxed">
+              <h4 class="font-bold">5 Sifat Penting Rata-Rata:</h4>
+              <p>1. Jika setiap data ditambah/dikurangi konstanta $c$, maka $\bar{x}_{\text{baru}} = \bar{x} \pm c$.</p>
+              <p>2. Jika setiap data dikalikan konstanta $c$, maka $\bar{x}_{\text{baru}} = c \cdot \bar{x}$.</p>
+              <p>3. Jika gugus $X$ dan $Y$ sama banyaknya, maka $\overline{X+Y} = \bar{X} + \bar{Y}$.</p>
+              <p>4. <strong>Rata-rata Gabungan:</strong> $\bar{x}_{\text{total}} = \frac{N_1 M_1 + N_2 M_2 + \dots + N_k M_k}{N_1 + N_2 + \dots + N_k}$.</p>
+              <p>5. <strong>Jumlah simpangan terhadap rata-rata selalu nol:</strong> $\sum (x_i - \bar{x}) = 0$.</p>
+            </div>
+          </div>
+
+          <!-- 3.2 Ukuran Letak & Penyebaran -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">3.2 Ukuran Letak &amp; Ukuran Penyebaran (Dispersi)</h3>
+            <p class="text-sm"><strong>Syarat Mutlak Ukuran Letak:</strong> Data <em>wajib diurutkan</em> dari terkecil ke terbesar. Kuartil ($K_1, K_2, K_3$) membagi data menjadi 4 bagian; Desil ($D_1\dots D_9$) menjadi 10 bagian; Persentil ($P_1\dots P_{99}$) menjadi 100 bagian.</p>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-2">Rumus Ukuran Letak</h4>
+                <p><strong>Data Tunggal:</strong> Letak $K_i = \frac{i(n+1)}{4}$, $D_i = \frac{i(n+1)}{10}$, $P_i = \frac{i(n+1)}{100}$.</p>
+                <p class="mt-2"><strong>Data Berkelompok:</strong></p>
+                $$K_i = b + p\left(\frac{\frac{i}{4}n - F}{f}\right), \quad D_i = b + p\left(\frac{\frac{i}{10}n - F}{f}\right), \quad P_i = b + p\left(\frac{\frac{i}{100}n - F}{f}\right)$$
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400 mb-2">Rumus Ukuran Penyebaran</h4>
+                <p>• Rentang: $R = X_{\max} - X_{\min}$</p>
+                <p>• Rentang Antar Kuartil: $RAK = K_3 - K_1$</p>
+                <p>• Simpangan Kuartil: $SK = \frac{1}{2}(K_3 - K_1)$</p>
+                <p>• Simpangan Rata-rata: $SR = \frac{\sum |x_i - \bar{x}|}{n}$</p>
+                <p>• Simpangan Baku Sampel: $S = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n-1}}$ &amp; Varians: $V = S^2$</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amberwarm-600 text-sm">
+              <strong>Mengapa simpangan harus dimutlakkan ($SR$) atau dikuadratkan ($S$)?</strong> Karena sifat ke-5 rata-rata menyatakan $\sum (x_i - \bar{x}) = 0$. Jika tidak dimutlakkan atau dikuadratkan, simpangan positif dan negatif akan saling meniadakan sehingga hasilnya selalu nol!
+            </div>
+          </div>
+
+          <!-- 3.3 Contoh Pembahasan -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">3.3 Contoh Pembahasan Lengkap Step-by-Step</h3>
+
+            <!-- Contoh Tunggal -->
+            <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-semibold text-sm">Contoh A (Data Tunggal): Hitung $\bar{x}, SR, S,$ dan $S^2$ dari data: $2, 5, 6, 8, 9$</p>
+                <button onclick="toggleDetail('sol-m3-tunggal')" class="shrink-0 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amberwarm-600 text-white hover:bg-amberwarm-700">Tampilkan Pembahasan</button>
+              </div>
+              <div id="sol-m3-tunggal" class="hidden mt-3 pt-3 border-t border-espresso-200 dark:border-espresso-800 text-sm space-y-2">
+                <p>1. <strong>Rata-rata:</strong> $\bar{x} = \frac{2+5+6+8+9}{5} = \frac{30}{5} = \mathbf{6}$.</p>
+                <p>2. <strong>Simpangan Rata-rata ($SR$):</strong> $SR = \frac{|2-6|+|5-6|+|6-6|+|8-6|+|9-6|}{5} = \frac{4+1+0+2+3}{5} = \frac{10}{5} = \mathbf{2}$.</p>
+                <p>3. <strong>Simpangan Baku ($S$):</strong> $S = \sqrt{\frac{(-4)^2+(-1)^2+0^2+2^2+3^2}{5-1}} = \sqrt{\frac{16+1+0+4+9}{4}} = \sqrt{\frac{30}{4}} = \sqrt{7,5} \approx \mathbf{2,74}$.</p>
+                <p>4. <strong>Varians ($S^2$):</strong> $S^2 = \mathbf{7,5}$.</p>
+              </div>
+            </div>
+
+            <!-- Contoh Berkelompok n=70 -->
+            <div class="space-y-3">
+              <p class="font-semibold text-sm">Contoh B (Data Berkelompok, $n = 70$): Tentukan Mean, Modus, Median, $K_3, D_7, P_{65}$, dan $S$.</p>
+              <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+                <table class="stat-table">
+                  <thead>
+                    <tr><th>Interval</th><th>$f_i$</th><th>$x_i$</th><th>$f_i \cdot x_i$</th><th>$f_{\text{kum}}$</th><th>$(x_i - \bar{x})^2$</th><th>$f_i(x_i - \bar{x})^2$</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>20 – 29</td><td>7</td><td>24,5</td><td>171,5</td><td>7</td><td>496,01</td><td>3472,07</td></tr>
+                    <tr><td>30 – 39</td><td>12</td><td>34,5</td><td>414,0</td><td>19</td><td>150,59</td><td>1807,08</td></tr>
+                    <tr><td>40 – 49</td><td>21</td><td>44,5</td><td>934,5</td><td>40</td><td>5,16</td><td>108,36</td></tr>
+                    <tr><td>50 – 59</td><td>18</td><td>54,5</td><td>981,0</td><td>58</td><td>59,73</td><td>1075,14</td></tr>
+                    <tr><td>60 – 69</td><td>12</td><td>64,5</td><td>774,0</td><td>70</td><td>314,30</td><td>3771,60</td></tr>
+                    <tr class="total-row"><td>Jumlah</td><td>70</td><td>—</td><td>3.275,0</td><td>—</td><td>—</td><td>10.234,25</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <button onclick="toggleDetail('sol-m3-kel')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amberwarm-600 text-white hover:bg-amberwarm-700">Tampilkan Perhitungan Lengkap</button>
+              <div id="sol-m3-kel" class="hidden p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 text-sm space-y-2">
+                <p>• <strong>Mean ($\bar{x}$):</strong> $\frac{3275}{70} \approx \mathbf{46,79}$.</p>
+                <p>• <strong>Modus ($Mo$):</strong> Kelas modus 40–49 ($f=21$), $b=39,5, p=10, b_1=21-12=9, b_2=21-18=3$. $Mo = 39,5 + 10\left(\frac{9}{9+3}\right) = 39,5 + 7,5 = \mathbf{47,00}$.</p>
+                <p>• <strong>Median ($Me$):</strong> Letak $\frac{1}{2}(70)=35$ (di kelas 40–49, $F=19, f=21$). $Me = 39,5 + 10\left(\frac{35-19}{21}\right) = 39,5 + 7,62 = \mathbf{47,12}$.</p>
+                <p>• <strong>Kuartil 3 ($K_3$):</strong> Letak $\frac{3}{4}(70)=52,5$ (di kelas 50–59, $b=49,5, F=40, f=18$). $K_3 = 49,5 + 10\left(\frac{52,5-40}{18}\right) = \mathbf{56,44}$.</p>
+                <p>• <strong>Desil 7 ($D_7$):</strong> Letak $\frac{7}{10}(70)=49$ (di kelas 50–59). $D_7 = 49,5 + 10\left(\frac{49-40}{18}\right) = \mathbf{54,50}$.</p>
+                <p>• <strong>Persentil 65 ($P_{65}$):</strong> Letak $\frac{65}{100}(70)=45,5$ (di kelas 50–59). $P_{65} = 49,5 + 10\left(\frac{45,5-40}{18}\right) = \mathbf{52,56}$.</p>
+                <p>• <strong>Simpangan Baku ($S$):</strong> $S = \sqrt{\frac{10234,25}{70-1}} = \sqrt{148,32} \approx \mathbf{12,18}$.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-600 text-sm">
+              <strong class="text-emerald-800 dark:text-emerald-300">Panduan Rumus Microsoft Excel:</strong>
+              <code>AVERAGE(range)</code>, <code>MODE(range)</code>, <code>MEDIAN(range)</code>, <code>QUARTILE(range, k)</code>, <code>PERCENTILE(range, k)</code> (untuk $D_7$ isi $k=0.7$, untuk $P_{65}$ isi $k=0.65$), <code>AVEDEV(range)</code> (SR), <code>STDEV(range)</code> (S), dan <code>VAR(range)</code> ($S^2$).
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="3"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 4 -->
+        <!-- ========================================================= -->
+        <section id="modul-4" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 4 • STANDARISASI DATA</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Skor Baku (Z-Score) &amp; Transformasi T-Score</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Cara adil membandingkan dua nilai mentah yang berasal dari skala, mata kuliah, atau distribusi yang berbeda menggunakan satuan simpangan baku.</p>
+          </div>
+
+          <!-- 4.1 Rumus -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">4.1 Rumus Umum, Rumus Balik &amp; T-Score</h3>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <p class="font-bold text-amberwarm-700 dark:text-amber-400 mb-1">Z-Score Populasi &amp; Sampel</p>
+                $$Z = \frac{X - \mu}{\sigma} \quad (\text{Populasi}) \qquad Z = \frac{X - \bar{X}}{s} \quad (\text{Sampel})$$
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <p class="font-bold text-amberwarm-700 dark:text-amber-400 mb-1">Nilai Mentah dari Z &amp; T-Score</p>
+                $$X = \bar{X} + (Z \times s) \qquad T = 50 + (10 \times Z)$$
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed"><strong>Interpretasi Tanda Z:</strong> $Z &gt; 0$ berarti nilai di atas rata-rata; $Z = 0$ tepat sama dengan rata-rata; $Z &lt; 0$ di bawah rata-rata. <strong>T-Score</strong> mengubah skala agar rata-rata = 50 dan simpangan baku = 10 sehingga hasil standarisasi selalu bernilai positif.</p>
+          </div>
+
+          <!-- 4.2 Tabel Data n=5 -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">4.2 Contoh Perhitungan Tabel Data ($n = 5$) &amp; Studi Kasus</h3>
+            <p class="text-sm">Sampel nilai 5 mahasiswa: $60, 70, 78, 86, 96$. Diperoleh $\bar{Y} = \frac{390}{5} = 78$ dan $s = \sqrt{\frac{776}{5-1}} = \sqrt{194} \approx 13,9284$.</p>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead>
+                  <tr><th>No</th><th>Nilai ($Y$)</th><th>$Y - \bar{Y}$</th><th>$(Y - \bar{Y})^2$</th><th>Skor Baku ($Z$)</th><th>T-Score</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>60</td><td>$-18$</td><td>324</td><td>$-1,292$</td><td>37,08</td></tr>
+                  <tr><td>2</td><td>70</td><td>$-8$</td><td>64</td><td>$-0,574$</td><td>44,26</td></tr>
+                  <tr><td>3</td><td>78</td><td>$0$</td><td>0</td><td>$0,000$</td><td>50,00</td></tr>
+                  <tr><td>4</td><td>86</td><td>$+8$</td><td>64</td><td>$+0,574$</td><td>55,74</td></tr>
+                  <tr><td>5</td><td>96</td><td>$+18$</td><td>324</td><td>$+1,292$</td><td>62,92</td></tr>
+                  <tr class="total-row"><td>Total</td><td>390</td><td>0</td><td>776</td><td>0,000</td><td>Rata-rata = 50</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amberwarm-600 text-sm space-y-1">
+              <strong>Studi Kasus Perbandingan Dua Mata Kuliah:</strong>
+              <p>Mahasiswa mendapat <strong>Kalkulus = 82</strong> ($\mu = 75, \sigma = 7 \Rightarrow Z = \frac{82-75}{7} = \mathbf{+1,00}$) dan <strong>Statistika = 78</strong> ($\mu = 68, \sigma = 5 \Rightarrow Z = \frac{78-68}{5} = \mathbf{+2,00}$).</p>
+              <p><strong>Kesimpulan:</strong> Meski nilai mentah Kalkulus (82) lebih tinggi, prestasi relatif mahasiswa tersebut jauh lebih unggul di <strong>Statistika</strong> karena berada 2 simpangan baku di atas rata-rata kelas!</p>
+            </div>
+          </div>
+
+          <!-- 4.3 Kalkulator Interaktif -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">4.3 Kalkulator Z-Score, T-Score &amp; Pembanding Dua Mata Kuliah</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Mata Kuliah A -->
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3">
+                <h4 class="font-bold text-sm text-amberwarm-700 dark:text-amber-400">Mata Kuliah A (Contoh: Kalkulus)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <label class="font-medium">Nilai ($X$)<input id="z-xa" type="number" value="82" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label class="font-medium">Rata-rata ($\mu$)<input id="z-ma" type="number" value="75" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label class="font-medium">Simp. Baku ($\sigma$)<input id="z-sa" type="number" value="7" step="0.1" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-espresso-200 dark:border-espresso-800 text-sm">
+                  <span>Z-Score: <strong id="res-za" class="text-amberwarm-700 dark:text-amber-400">+1.00</strong></span>
+                  <span>T-Score: <strong id="res-ta">60.00</strong></span>
+                </div>
+              </div>
+              <!-- Mata Kuliah B -->
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3">
+                <h4 class="font-bold text-sm text-amberwarm-700 dark:text-amber-400">Mata Kuliah B (Contoh: Statistika)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <label class="font-medium">Nilai ($X$)<input id="z-xb" type="number" value="78" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label class="font-medium">Rata-rata ($\mu$)<input id="z-mb" type="number" value="68" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label class="font-medium">Simp. Baku ($\sigma$)<input id="z-sb" type="number" value="5" step="0.1" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-espresso-200 dark:border-espresso-800 text-sm">
+                  <span>Z-Score: <strong id="res-zb" class="text-amberwarm-700 dark:text-amber-400">+2.00</strong></span>
+                  <span>T-Score: <strong id="res-tb">70.00</strong></span>
+                </div>
+              </div>
+            </div>
+            <div id="z-compare-box" class="p-3.5 rounded-xl bg-amber-100/70 dark:bg-amber-900/30 text-sm font-medium text-espresso-900 dark:text-amber-200 text-center"></div>
+          </div>
+
+          <div class="module-footer" data-module="4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 5 -->
+        <!-- ========================================================= -->
+        <section id="modul-5" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 5 • DISTRIBUSI PELUANG</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Distribusi Probabilitas: Binomial, Hipergeometris, Poisson &amp; Normal</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Mempelajari distribusi teoritis untuk variabel acak diskrit dan kontinu, cara membaca Tabel Z tanpa keliru, serta simulasi kurva lonceng interaktif.</p>
+          </div>
+
+          <!-- 5.1 Diskrit -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">5.1 Distribusi Probabilitas Diskrit</h3>
+            <p class="text-sm leading-relaxed">Distribusi probabilitas adalah distribusi teoritis hasil yang diharapkan dari suatu percobaan acak (contoh: lempar 2 koin menghasilkan $P(0\text{ Angka})=0,25$, $P(1\text{ Angka})=0,50$, $P(2\text{ Angka})=0,25$, total $= 1$).</p>
+
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">1. Distribusi Binomial</h4>
+                <p class="text-xs">Percobaan Bernoulli: 2 hasil (sukses/gagal), $p$ tetap, independen, $q = 1-p$.</p>
+                $$b(x; n, p) = \binom{n}{x} p^x q^{n-x}$$
+                <p class="text-xs">$\mu = np$, $\sigma^2 = npq$, $\sigma = \sqrt{npq}$.</p>
+                <p class="text-xs text-espresso-600 dark:text-espresso-400"><strong>Contoh:</strong> 8 dari 10 botol penuh ($p=0,8$). Dari 6 botol, peluang tepat 3 penuh: $b(3;6,0.8) = \frac{6!}{3!3!}(0,8)^3(0,2)^3 = \mathbf{0,08192}$.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">2. Hipergeometris</h4>
+                <p class="text-xs">Sampling <strong>tanpa pengembalian</strong> saat $n \ge 0,05 N$.</p>
+                $$P(r) = \frac{C^R_r \cdot C^{N-R}_{n-r}}{C^N_n}$$
+                <p class="text-xs text-espresso-600 dark:text-espresso-400"><strong>Contoh:</strong> Kotak $N=100$ barang ($R=90$ baik). Diambil $n=6$, peluang $r=4$ baik: $\frac{C^{90}_4 \cdot C^{10}_2}{C^{100}_6} \approx \mathbf{0,0964}$.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">3. Distribusi Poisson</h4>
+                <p class="text-xs">Kejadian jarang ($n &gt; 20, p &lt; 0,05$). $\mu = \sigma^2 = np$.</p>
+                $$P(x; \mu) = \frac{\mu^x e^{-\mu}}{x!}$$
+                <p class="text-xs text-espresso-600 dark:text-espresso-400"><strong>Contoh:</strong> Injeksi serum ($n=2000, p=0,001 \Rightarrow \mu=2$). Peluang 3 orang reaksi buruk: $\frac{2^3 e^{-2}}{3!} \approx \mathbf{0,1804}$.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5.2 Distribusi Normal -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">5.2 Distribusi Normal (Gauss) &amp; Cara Membaca 2 Jenis Tabel Z</h3>
+            <ul class="list-disc pl-5 text-sm space-y-1.5 leading-relaxed">
+              <li>Berbentuk lonceng simetris terhadap $\mu$ ($\text{Mean} = \text{Median} = \text{Modus}$), asimtotik terhadap sumbu X, dan total luas area = 1 ($0,5$ kiri, $0,5$ kanan).</li>
+              <li><strong>Aturan Empiris:</strong> $\mu \pm 1\sigma \approx \mathbf{68\%}$; $\mu \pm 2\sigma \approx \mathbf{95\%}$; $\mu \pm 3\sigma \approx \mathbf{99,7\%}$.</li>
+              <li><strong>Fungsi Kepadatan Probabilitas (PDF):</strong> $f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$, distandarisasi ke $Z \sim N(0,1)$ via $Z = \frac{X-\mu}{\sigma}$.</li>
+              <li><strong>Pendekatan Normal terhadap Binomial:</strong> Gunakan koreksi kontinuitas (batas bawah $-0,5$, batas atas $+0,5$) dan $Z = \frac{X - np}{\sqrt{npq}}$.</li>
+            </ul>
+
+            <div class="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-500 text-sm space-y-1">
+              <strong class="text-red-800 dark:text-red-300">PENJELASAN KRUSIAL — Dua Jenis Tabel Z di Perkuliahan:</strong>
+              <p>1. <strong>Tabel Z Kumulatif Kiri $P(Z &lt; z)$:</strong> Luas dihitung dari $-\infty$ sampai $z$. Contoh: $Z=0 \rightarrow 0,5000$; $Z=+1,00 \rightarrow 0,8413$. Maka $P(a &lt; X &lt; b) = P(Z &lt; z_2) - P(Z &lt; z_1)$.</p>
+              <p>2. <strong>Tabel Z dari Titik Tengah $P(0 &lt; Z &lt; z)$:</strong> Luas dihitung dari $0$ sampai $z$. Contoh: $Z=1,00 \rightarrow 0,3413$. Jika mencari $P(-1 &lt; Z &lt; 1)$, hasilnya $0,3413 + 0,3413 = 0,6826$. <em>Selalu cek gambar arsiran di pojok atas Tabel Z sebelum membaca!</em></p>
+            </div>
+
+            <!-- Cuplikan Tabel Z & Contoh UAS -->
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead>
+                  <tr><th>Kondisi UAS ($N=200, \mu=75, \sigma=10$)</th><th>Transformasi $Z$</th><th>Peluang (Tabel Z Kiri)</th><th>Frekuensi Harapan ($E = P \times N$)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Nilai $&lt; 85$: $P(X &lt; 85)$</td><td>$Z = \frac{85-75}{10} = +1,00$</td><td>$0,8413$ (84,13%)</td><td>$0,8413 \times 200 \approx \mathbf{168}$ mhs</td></tr>
+                  <tr><td>2. Nilai $&gt; 90$: $P(X &gt; 90)$</td><td>$Z = \frac{90-75}{10} = +1,50$</td><td>$1 - 0,9332 = 0,0668$ (6,68%)</td><td>$0,0668 \times 200 \approx \mathbf{13}$ mhs</td></tr>
+                  <tr><td>3. Antara 70 &amp; 90: $P(70 &lt; X &lt; 90)$</td><td>$Z_1 = -0,50$, $Z_2 = +1,50$</td><td>$0,9332 - 0,3085 = 0,6247$ (62,47%)</td><td>$0,6247 \times 200 \approx \mathbf{125}$ mhs</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5.3 Simulator Kurva Normal Interaktif -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">5.3 Simulator Kurva Distribusi Normal Interaktif</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
+              <label class="font-semibold">Rata-rata ($\mu$)<input id="norm-mu" type="number" value="75" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label class="font-semibold">Simp. Baku ($\sigma$)<input id="norm-sd" type="number" value="10" min="0.1" step="0.5" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label class="font-semibold">Populasi ($N$)<input id="norm-n" type="number" value="200" min="1" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label class="font-semibold sm:col-span-2">Tipe Peluang
+                <select id="norm-type" onchange="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950">
+                  <option value="between">Antara: P(a &lt; X &lt; b)</option>
+                  <option value="less">Kurang dari: P(X &lt; a)</option>
+                  <option value="greater">Lebih dari: P(X &gt; a)</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="font-semibold">Batas $a$<input id="norm-a" type="number" value="70" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label id="norm-b-wrap" class="font-semibold">Batas $b$<input id="norm-b" type="number" value="90" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+            </div>
+
+            <div class="w-full bg-espresso-50 dark:bg-espresso-950 rounded-xl p-3 border border-espresso-200 dark:border-espresso-800">
+              <svg id="normalSvg" viewBox="0 0 600 240" class="w-full h-auto"></svg>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3 text-center text-sm">
+              <div class="p-3 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <div class="text-xs text-espresso-500">Transformasi Z</div>
+                <div id="norm-res-z" class="font-bold text-amberwarm-700 dark:text-amber-400 mt-0.5">—</div>
+              </div>
+              <div class="p-3 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <div class="text-xs text-espresso-500">Luas Peluang ($P$)</div>
+                <div id="norm-res-p" class="font-bold text-amberwarm-700 dark:text-amber-400 mt-0.5">—</div>
+              </div>
+              <div class="p-3 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <div class="text-xs text-espresso-500">Estimasi ($E = P \times N$)</div>
+                <div id="norm-res-e" class="font-bold text-amberwarm-700 dark:text-amber-400 mt-0.5">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="5"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 6 -->
+        <!-- ========================================================= -->
+        <section id="modul-6" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 6 • PERTEMUAN 10 &amp; 11</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Regresi Linear Sederhana &amp; Analisis Korelasi</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Memodelkan hubungan sebab-akibat untuk prediksi ($\hat{Y} = a + bX$), mengevaluasi akurasi residu ($S_e$), mengukur keeratan hubungan Pearson ($r$) &amp; Spearman ($r_s$), serta uji signifikansi korelasi.</p>
+          </div>
+
+          <!-- 6.1 Perbedaan & Rumus -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">6.1 Regresi Linear vs Korelasi</h3>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead><tr><th>Aspek</th><th>Regresi Linear ($\hat{Y} = a + bX$)</th><th>Korelasi ($r$)</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-semibold">Tujuan Utama</td><td>Memodelkan hubungan &amp; memprediksi nilai $Y$</td><td>Mengukur kekuatan &amp; arah hubungan linear</td></tr>
+                  <tr><td class="font-semibold">Kedudukan Variabel</td><td>Asimetris ($X$ memengaruhi $Y$)</td><td>Simetris ($X$ dan $Y$ setara, boleh ditukar)</td></tr>
+                  <tr><td class="font-semibold">Keluaran</td><td>Persamaan garis lurus (intersep $a$, gradien $b$)</td><td>Bilangan tunggal pada rentang $-1$ hingga $+1$</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 text-sm">
+              $$b = \frac{n\sum XY - (\sum X)(\sum Y)}{n\sum X^2 - (\sum X)^2} = \frac{\sum xy}{\sum x^2}, \qquad a = \bar{Y} - b\bar{X}, \qquad S_e = \sqrt{\frac{\sum(Y - \hat{Y})^2}{n - 2}}$$
+            </div>
+          </div>
+
+          <!-- 6.2 Contoh Kasus & Tabel -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">6.2 Contoh Kasus Lengkap ($n = 5$): Lama Belajar ($X$) vs Nilai Ujian ($Y$)</h3>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead><tr><th>No</th><th>$X$ (Jam)</th><th>$Y$ (Nilai)</th><th>$X^2$</th><th>$Y^2$</th><th>$XY$</th><th>$\hat{Y} = 53+5X$</th><th>Residu ($e$)</th><th>$e^2$</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>2</td><td>60</td><td>4</td><td>3.600</td><td>120</td><td>63</td><td>$-3$</td><td>9</td></tr>
+                  <tr><td>2</td><td>3</td><td>70</td><td>9</td><td>4.900</td><td>210</td><td>68</td><td>$+2$</td><td>4</td></tr>
+                  <tr><td>3</td><td>5</td><td>78</td><td>25</td><td>6.084</td><td>390</td><td>78</td><td>$0$</td><td>0</td></tr>
+                  <tr><td>4</td><td>6</td><td>86</td><td>36</td><td>7.396</td><td>516</td><td>83</td><td>$+3$</td><td>9</td></tr>
+                  <tr><td>5</td><td>9</td><td>96</td><td>81</td><td>9.216</td><td>864</td><td>98</td><td>$-2$</td><td>4</td></tr>
+                  <tr class="total-row"><td>$\Sigma$</td><td>25</td><td>390</td><td>155</td><td>31.196</td><td>2.100</td><td>—</td><td>0</td><td>26</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-sm space-y-1.5 leading-relaxed">
+              <p>• <strong>Regresi:</strong> $\bar{X} = 5$, $\bar{Y} = 78$. $b = \frac{5(2100)-(25)(390)}{5(155)-25^2} = \frac{750}{150} = \mathbf{5}$. $a = 78 - 5(5) = \mathbf{53} \Rightarrow \mathbf{\hat{Y} = 53 + 5X}$.</p>
+              <p>• <strong>Galat Baku Estimasi:</strong> $S_e = \sqrt{\frac{26}{5-2}} = \sqrt{8,667} \approx \mathbf{2,94}$ poin.</p>
+              <p>• <strong>Korelasi Pearson:</strong> $r = \frac{750}{\sqrt{150 \times 3880}} = \frac{750}{762,89} \approx \mathbf{+0,983}$ (Positif Sangat Kuat). <strong>Koefisien Determinasi:</strong> $R^2 = r^2 \times 100\% = \mathbf{96,65\%}$ variasi nilai ujian dijelaskan lama belajar, sisanya $3,35\%$ faktor lain.</p>
+              <p>• <strong>Uji-t Signifikansi:</strong> $t_{\text{hitung}} = \frac{0,9831\sqrt{5-2}}{\sqrt{1-0,9665}} \approx \mathbf{9,303} &gt; t_{\text{tabel}}(df=3, \alpha=0,05) = 3,182 \Rightarrow$ <strong>Tolak $H_0$</strong> (signifikan).</p>
+              <p>• <strong>Korelasi Rank Spearman ($r_s$):</strong> Untuk data ordinal/peringkat tanpa kembar: $r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)}$. Contoh $n=5, \sum d_i^2 = 4 \Rightarrow r_s = 1 - \frac{24}{120} = \mathbf{+0,80}$.</p>
+            </div>
+          </div>
+
+          <!-- 6.3 Scatter Plot & Simulator Prediksi -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">6.3 Diagram Pencar Interaktif &amp; Simulator Prediksi ($\hat{Y} = 53 + 5X$)</h3>
+            <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+              <div class="flex-1 w-full">
+                <label class="text-xs font-bold uppercase tracking-wider text-espresso-600 dark:text-espresso-300">Geser Lama Belajar ($X$): <span id="reg-x-val" class="text-amberwarm-600 dark:text-amber-400 text-base">7</span> jam/minggu</label>
+                <input id="reg-slider" type="range" min="1" max="10" step="0.5" value="7" oninput="updateRegChart()" class="w-full mt-2 accent-amber-600"/>
+              </div>
+              <div class="text-center sm:text-right shrink-0">
+                <div class="text-xs text-espresso-500">Prediksi Nilai Ujian ($\hat{Y}$)</div>
+                <div id="reg-y-val" class="text-2xl font-bold text-amberwarm-700 dark:text-amber-400">88,0</div>
+              </div>
+            </div>
+            <div class="w-full bg-espresso-50 dark:bg-espresso-950 rounded-xl p-3 border border-espresso-200 dark:border-espresso-800">
+              <svg id="regSvg" viewBox="0 0 600 280" class="w-full h-auto"></svg>
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="6"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 7 -->
+        <!-- ========================================================= -->
+        <section id="modul-7" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 7 • PERTEMUAN 11–13</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Pengujian Hipotesis, Uji Normalitas &amp; Uji Homogenitas</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Prosedur baku pengujian hipotesis, kekeliruan Tipe I &amp; II, alur uji prasyarat analisis (Normalitas &amp; Homogenitas), serta 4 metode uji normalitas dan 2 metode uji homogenitas.</p>
+          </div>
+
+          <!-- 7.1 Hipotesis & Kekeliruan -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">7.1 Konsep Hipotesis &amp; Matriks Kekeliruan Tipe I ($\alpha$) vs Tipe II ($\beta$)</h3>
+            <p class="text-sm leading-relaxed"><strong>Hipotesis</strong> adalah jawaban/penjelasan sementara (induktif atau deduktif) terhadap rumusan masalah. Pengujian dua arah ($H_1: \mu_1 \neq \mu_2$) menguji ada tidaknya perbedaan, sedangkan satu arah ($H_1: \mu_1 &gt; \mu_2$ atau $&lt;$) menguji arah keunggulan.</p>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table">
+                <thead><tr><th>Keputusan Uji</th><th>$H_0$ Benar di Populasi</th><th>$H_0$ Salah di Populasi</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-semibold">Terima $H_0$</td><td class="text-emerald-700 dark:text-emerald-400 font-semibold">Keputusan Tepat ($1-\alpha$)</td><td class="text-amberwarm-700 dark:text-amber-400 font-semibold">Kekeliruan Tipe II ($\beta$)</td></tr>
+                  <tr><td class="font-semibold">Tolak $H_0$</td><td class="text-red-600 dark:text-red-400 font-semibold">Kekeliruan Tipe I ($\alpha$)</td><td class="text-emerald-700 dark:text-emerald-400 font-semibold">Keputusan Tepat ($1-\beta$)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 7.2 Diagram Alur -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">7.2 Diagram Alur Uji Perbedaan Dua Rata-Rata (Prasyarat)</h3>
+            <div class="flex flex-col items-center space-y-3 text-sm text-center">
+              <div class="px-5 py-3 rounded-xl bg-amberwarm-600 text-white font-bold shadow">1. Uji Normalitas (Kelompok I &amp; Kelompok II)</div>
+              <div class="grid sm:grid-cols-2 gap-4 w-full">
+                <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 space-y-2">
+                  <div class="font-bold text-emerald-800 dark:text-emerald-300">Keduanya Normal ($P \ge 0,05$)</div>
+                  <div class="text-xs">Lanjut ke <strong>2. Uji Homogenitas Varians</strong></div>
+                  <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                    <div class="p-2 rounded-lg bg-white dark:bg-espresso-900 border border-emerald-200 dark:border-emerald-800"><strong>Homogen</strong><br/>$\rightarrow$ <strong>Uji $t$</strong></div>
+                    <div class="p-2 rounded-lg bg-white dark:bg-espresso-900 border border-emerald-200 dark:border-emerald-800"><strong>Tidak Homogen</strong><br/>$\rightarrow$ <strong>Uji $t'$</strong></div>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 flex flex-col justify-center space-y-2">
+                  <div class="font-bold text-amberwarm-700 dark:text-amber-300">Salah Satu / Keduanya Tidak Normal ($P &lt; 0,05$)</div>
+                  <div class="p-2 rounded-lg bg-white dark:bg-espresso-900 border border-amber-200 dark:border-amber-800 text-xs">Gunakan Non-Parametrik<br/>$\rightarrow$ <strong>Uji Mann-Whitney</strong></div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-espresso-600 dark:text-espresso-400"><strong>Minitab:</strong> Normalitas (<em>Stat $\rightarrow$ Basic Statistics $\rightarrow$ Normality Test $\rightarrow$ Kolmogorov-Smirnov</em>); Homogenitas (<em>Stat $\rightarrow$ Basic Statistics $\rightarrow$ 2 Variances</em>); Uji $t$/$t'$ (<em>2-Sample t</em>, centang/hapus centang <em>Assume equal variances</em>). Kriteria: $P \ge 0,05$ terima $H_0$.</p>
+          </div>
+
+          <!-- 7.3 4 Metode Uji Normalitas & 2 Homogenitas -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">7.3 Empat Metode Uji Normalitas &amp; Dua Metode Uji Homogenitas</h3>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-1.5">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">1. Chi-Square (Goodness of Fit)</h4>
+                <p class="text-xs">Syarat: Data berkelompok, $n &gt; 30$, $df = k - 3$.</p>
+                $$X^2 = \sum \frac{(O_i - E_i)^2}{E_i}$$
+                <p class="text-xs">Contoh tinggi badan $n=100$: $X^2_{\text{hitung}} = 0,427 &lt; X^2_{\text{tabel}}(5,991) \Rightarrow$ <strong>Normal</strong>.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-1.5">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">2. Metode Lilliefors</h4>
+                <p class="text-xs">Data tunggal ($n$ kecil/besar). Hitung $Z$, $F(Z)$ normal, $S(Z)$ empiris, cari $|F(Z)-S(Z)|_{\max}$.</p>
+                <p class="text-xs">Contoh $n=18$: $L_{\max} = 0,1469 &lt; L_{\text{tabel}}(0,2000) \Rightarrow$ <strong>Normal</strong>.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-1.5">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">3. Kolmogorov-Smirnov</h4>
+                <p class="text-xs">Langkah sama dengan Lilliefors ($|F_T - F_S|_{\max}$), tetapi dibandingkan dengan <strong>Tabel K-S</strong>.</p>
+                <p class="text-xs">Contoh berat badan $n=27$: $0,1440 &lt; 0,254 \Rightarrow$ <strong>Normal</strong>.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-1.5">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">4. Metode Shapiro-Wilk</h4>
+                <p class="text-xs">Sangat akurat untuk sampel kecil. $T_3 = \frac{1}{D}\left[\sum a_i(X_{n-i+1}-X_i)\right]^2$.</p>
+                <p class="text-xs">Contoh usia balita $n=24$: $T_3 = 0,9391$ ($p &gt; 0,05$) $\Rightarrow$ <strong>Normal</strong>.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 text-sm pt-2">
+              <div class="p-4 rounded-xl border border-espresso-200 dark:border-espresso-800 space-y-1.5">
+                <h4 class="font-bold text-espresso-900 dark:text-white">Uji Homogenitas Variansi (Uji F — 2 Kelompok)</h4>
+                $$F = \frac{S^2_{\text{besar}}}{S^2_{\text{kecil}}}$$
+                <p class="text-xs">Jika $F_{\text{hitung}} &lt; F_{\text{tabel}}$ ($dk_1 = n_1-1, dk_2 = n_2-1$), maka varians <strong>Homogen</strong>.</p>
+                <p class="text-xs text-red-600 dark:text-red-400"><strong>Catatan Kritis:</strong> Pastikan membagi <em>Varians</em> ($S^2$), bukan simpangan baku ($S$). Beberapa diktat lama keliru menuliskan tanda akar pada rumus $S^2$.</p>
+              </div>
+              <div class="p-4 rounded-xl border border-espresso-200 dark:border-espresso-800 space-y-1.5">
+                <h4 class="font-bold text-espresso-900 dark:text-white">Uji Bartlett ($\ge 2$ Kelompok)</h4>
+                $$\chi^2 = (\ln 10)\left\{B - \sum(n_i-1)\log s_i^2\right\}$$
+                <p class="text-xs">Dengan $B = (\log s^2_{\text{gab}})\sum(n_i-1)$. Contoh 4 pakan sapi ($dk=3$): $\chi^2 = 0,063 &lt; 7,81 \Rightarrow$ <strong>Homogen</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="7"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 8 -->
+        <!-- ========================================================= -->
+        <section id="modul-8" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 8 • PERTEMUAN 14 &amp; 15</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Uji t Dua Sampel &amp; Statistika Non-Parametrik</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Panduan memilih uji statistik yang tepat, Uji t Independen &amp; Berpasangan, serta uji Non-Parametrik (Run Test, Mann-Whitney U, dan Kruskal-Wallis).</p>
+          </div>
+
+          <!-- 8.1 Matriks Interaktif Pemilihan Uji -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">8.1 Matriks Interaktif Panduan Memilih Uji Statistik</h3>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <label class="font-semibold">Pilih Skala Data:
+                <select id="mat-skala" onchange="updateTestMatrix()" class="mt-1 w-full p-2.5 rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950">
+                  <option value="nominal">Nominal (Kategori)</option>
+                  <option value="ordinal">Ordinal (Peringkat)</option>
+                  <option value="interval" selected>Interval / Rasio (Parametrik)</option>
+                </select>
+              </label>
+              <label class="font-semibold">Pilih Bentuk Hipotesis:
+                <select id="mat-hipo" onchange="updateTestMatrix()" class="mt-1 w-full p-2.5 rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950">
+                  <option value="deskriptif">Deskriptif (1 Variabel)</option>
+                  <option value="komp2-rel">Komparatif 2 Sampel Berpasangan (Related)</option>
+                  <option value="komp2-ind" selected>Komparatif 2 Sampel Independen</option>
+                  <option value="kompk-ind">Komparatif &gt;2 Sampel Independen</option>
+                  <option value="asosiatif">Asosiatif (Hubungan / Korelasi)</option>
+                </select>
+              </label>
+            </div>
+            <div id="mat-result" class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-sm font-semibold text-espresso-900 dark:text-amber-200"></div>
+          </div>
+
+          <!-- 8.2 Uji t 2 Sampel -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">8.2 Uji t Dua Sampel (Independen &amp; Berpasangan)</h3>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">Independent Sample t-Test</h4>
+                <p class="text-xs">Membandingkan 2 kelompok terpisah (contoh: kelas Group Discussion vs Tanpa Diskusi, $n=22$).</p>
+                $$t = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}$$
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-2">
+                <h4 class="font-bold text-amberwarm-700 dark:text-amber-400">Paired Sample t-Test</h4>
+                <p class="text-xs">Subjek sama mengalami Pre-Test &amp; Post-Test (contoh: pelatihan kepemimpinan $n=12$). Selisih $d_i = \text{Post} - \text{Pre}$.</p>
+                $$t = \frac{\sum d_i}{\sqrt{\frac{N\sum d_i^2 - (\sum d_i)^2}{N - 1}}}$$
+              </div>
+            </div>
+          </div>
+
+          <!-- 8.3 Non-Parametrik -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">8.3 Statistika Non-Parametrik &amp; Cara Baca Output</h3>
+            <p class="text-sm leading-relaxed">Digunakan pada data bebas sebaran (nominal/ordinal atau tidak normal), misalnya penelitian <strong>Service Quality (Servqual)</strong> yang memiliki 5 dimensi: <em>Tangibles, Reliability, Responsiveness, Empathy, Assurance</em>.</p>
+            <div class="space-y-3 text-sm">
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>1. Uji Kerandoman Data (Run Test):</strong> Menguji apakah data diperoleh secara acak ($H_0$: data acak). Jika <code>Asymp. Sig. (2-tailed) &gt; 0,05</code> maka terima $H_0$ (acak). Pada contoh tabel A1–E4, variabel <strong>E2</strong> memiliki sig <code>0,0046 &lt; 0,05</code> sehingga tidak acak.
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>2. Uji Mann-Whitney U:</strong> Membandingkan <em>Mean Ranks</em> 2 kelompok independen. Rumus: $U_1 = n_1 n_2 + \frac{1}{2}n_1(n_1+1) - R_1$.
+                <div class="mt-2 p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border-l-4 border-red-500 text-xs">
+                  <strong>Catatan Kritis Membaca Notasi Ilmiah:</strong> Jika output menunjukkan <code>Asymp. Sig. = 1,09E-08</code>, artinya $1,09 \times 10^{-8} = 0,0000000109$. Karena nilainya jauh lebih kecil dari $0,05$, keputusan yang benar adalah <strong>Tolak $H_0$</strong> (terdapat perbedaan signifikan antar kedua prodi)!
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800">
+                <strong>3. Uji Kruskal-Wallis:</strong> Membandingkan $\ge 3$ kelompok independen non-parametrik. Contoh 3 prodi (Ilmu Komunikasi, Psikologi, PGSD): <code>Chi-Square = 128,377</code>, $df = 2$, <code>Asymp. Sig. = 0,000 &lt; 0,05</code> $\Rightarrow$ <strong>Tolak $H_0$</strong> (rata-rata peringkat ketiga prodi berbeda signifikan).
+              </div>
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="8"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODUL 9 -->
+        <!-- ========================================================= -->
+        <section id="modul-9" class="module-section space-y-8">
+          <div class="border-b border-espresso-200 dark:border-espresso-800 pb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-900/40 dark:text-amber-300 mb-3">MODUL 9 • RINGKASAN &amp; EVALUASI</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 dark:text-white leading-tight">Bank Rumus Lengkap &amp; Kuis Latihan Interaktif</h2>
+            <p class="mt-3 text-espresso-600 dark:text-espresso-300 leading-relaxed">Kompilasi seluruh rumus inti Statistika Dasar siap hafal beserta kuis 10 soal pilihan ganda dengan pembahasan otomatis.</p>
+          </div>
+
+          <!-- 9.1 Bank Rumus -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">9.1 Bank Rumus Statistika Dasar</h3>
+              <div class="flex flex-wrap gap-1.5" id="formulaFilters">
+                <button onclick="filterFormulas('all', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white">Semua</button>
+                <button onclick="filterFormulas('deskriptif', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Deskriptif</button>
+                <button onclick="filterFormulas('zscore', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Z-Score</button>
+                <button onclick="filterFormulas('probabilitas', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Probabilitas</button>
+                <button onclick="filterFormulas('regresi', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Regresi &amp; Korelasi</button>
+                <button onclick="filterFormulas('inferensial', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Inferensial</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
+              <table class="stat-table" id="formulaTable">
+                <thead><tr><th>Kategori</th><th>Nama Rumus</th><th>Formula Matematis</th><th>Kegunaan</th></tr></thead>
+                <tbody id="formulaBody"></tbody>
+              </table>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amberwarm-600 text-sm space-y-1">
+              <strong>Checklist Anti-Salah Ujian:</strong>
+              <p>1) Cek apakah data <strong>Sampel</strong> (pembagi $n-1$) atau <strong>Populasi</strong> (pembagi $n$). 2) Hitung ulang baris total $\sum X, \sum Y, \sum X^2, \sum Y^2, \sum XY$ dua kali pada soal regresi/korelasi. 3) Selalu cek jenis Tabel Z (kumulatif kiri vs dari nol) sebelum menghitung luas.</p>
+            </div>
+          </div>
+
+          <!-- 9.2 Kuis Interaktif -->
+          <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">9.2 Kuis Latihan Interaktif (10 Soal)</h3>
+              <button onclick="resetQuiz()" class="min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-xl bg-espresso-100 dark:bg-espresso-800 hover:bg-espresso-200 dark:hover:bg-espresso-700 transition">Ulangi Kuis</button>
+            </div>
+            <div id="quizContainer" class="space-y-4"></div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <button onclick="gradeQuiz()" class="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-amberwarm-600 text-white font-semibold text-sm hover:bg-amberwarm-700 active:scale-95 transition shadow-sm">Periksa Jawaban</button>
+              <div id="quizScoreBox" class="hidden w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amberwarm-700 dark:text-amber-300 font-bold text-sm text-center"></div>
+            </div>
+          </div>
+
+          <div class="module-footer" data-module="9"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Fixed Bottom Navigation Bar (< 1024px) -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-espresso-900/95 backdrop-blur border-t border-espresso-200 dark:border-espresso-800 px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <button id="bottomNavPrev" onclick="switchModule(currentModule - 1)" class="min-h-[44px] px-3.5 rounded-xl text-xs font-bold bg-espresso-100 dark:bg-espresso-800 text-espresso-800 dark:text-espresso-100 disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition flex items-center gap-1">
+      <span>←</span><span>Seb.</span>
+    </button>
+    <button onclick="openMobileMenu()" class="min-h-[44px] flex-1 px-3 rounded-xl text-xs font-bold bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-700 text-espresso-800 dark:text-amber-400 active:scale-95 transition flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+      <span id="bottomNavLabel">Modul 1 / 9</span>
+    </button>
+    <button id="bottomNavNext" onclick="switchModule(currentModule + 1)" class="min-h-[44px] px-3.5 rounded-xl text-xs font-bold bg-amberwarm-600 text-white disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition flex items-center gap-1">
+      <span>Lanjut</span><span>→</span>
+    </button>
+  </nav>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 w-11 h-11 flex items-center justify-center rounded-full bg-amberwarm-600 text-white shadow-lg hover:bg-amberwarm-700 transition opacity-0 pointer-events-none z-30" aria-label="Kembali ke Atas">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MODUL & NAVIGASI
+    // =========================================================================
+    const modules = [
+      { id: 1, title: "Pengantar, Skala Data & Sigma", keywords: "etimologi status deskriptif inferensial parametrik nominal ordinal interval rasio pembulatan genap ganjil sigma rangkap" },
+      { id: 2, title: "Distribusi Frekuensi & Grafik", keywords: "sturges rentang panjang kelas batas nyata titik tengah histogram poligon ogive kumulatif relatif excel" },
+      { id: 3, title: "Gejala Pusat, Letak & Dispersi", keywords: "mean rata-rata modus median kuartil desil persentil rentang simpangan baku varians avedev stdev" },
+      { id: 4, title: "Skor Baku (Z-Score) & T-Score", keywords: "z-score t-score standarisasi populasi sampel kalkulator pembanding mata kuliah" },
+      { id: 5, title: "Distribusi Probabilitas & Normal", keywords: "binomial bernoulli hipergeometris poisson normal gauss aturan empiris 68 95 99.7 tabel z koreksi kontinuitas" },
+      { id: 6, title: "Regresi Linear & Korelasi", keywords: "regresi linear sederhana gradien intersep residu galat baku pearson determinasi r2 spearman uji-t scatter plot" },
+      { id: 7, title: "Hipotesis, Normalitas & Homogenitas", keywords: "hipotesis tipe 1 alpha tipe 2 beta chi-square lilliefors kolmogorov-smirnov shapiro-wilk uji f bartlett minitab" },
+      { id: 8, title: "Uji t 2 Sampel & Non-Parametrik", keywords: "independent t test paired t test matriks uji servqual run test mann-whitney kruskal-wallis 1.09e-08" },
+      { id: 9, title: "Bank Rumus & Kuis Interaktif", keywords: "bank rumus ringkasan kuis latihan ujian checklist" }
+    ];
+
+    let currentModule = 1;
+    let completedModules = JSON.parse(localStorage.getItem('stat_completed') || '[]');
+
+    function renderKaTeX(el = document.body) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function buildSidebar() {
+      const nav = document.getElementById('moduleNav');
+      nav.innerHTML = modules.map(m => {
+        const isDone = completedModules.includes(m.id);
+        const isActive = currentModule === m.id;
+        return `
+          <button onclick="switchModule(${m.id})" class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition text-sm ${
+            isActive
+              ? 'bg-amberwarm-600 text-white font-semibold shadow-sm'
+              : 'text-espresso-700 dark:text-espresso-200 hover:bg-espresso-100 dark:hover:bg-espresso-800'
+          }">
+            <span class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${
+              isDone
+                ? (isActive ? 'bg-white text-amberwarm-700' : 'bg-emerald-500 text-white')
+                : (isActive ? 'bg-amberwarm-700 text-white' : 'bg-espresso-200 dark:bg-espresso-800 text-espresso-700 dark:text-espresso-300')
+            }">${isDone ? '✓' : m.id}</span>
+            <span class="truncate">${m.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const pct = Math.round((completedModules.length / modules.length) * 100);
+      document.getElementById('progressText').textContent = `${completedModules.length} / ${modules.length} Modul (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function buildFooters() {
+      document.querySelectorAll('.module-footer').forEach(el => {
+        const id = parseInt(el.dataset.module);
+        const isDone = completedModules.includes(id);
+        el.innerHTML = `
+          <div class="pt-6 mt-8 border-t border-espresso-200 dark:border-espresso-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button onclick="toggleComplete(${id})" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold border transition flex items-center justify-center gap-2 ${
+              isDone
+                ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                : 'bg-white dark:bg-espresso-900 text-espresso-800 dark:text-espresso-100 border-espresso-300 dark:border-espresso-700 hover:bg-espresso-100 dark:hover:bg-espresso-800'
+            }">
+              <span>${isDone ? '✓ Modul Selesai Dipelajari' : 'Tandai Modul Selesai'}</span>
+            </button>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+              ${id > 1 ? `<button onclick="switchModule(${id - 1})" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-espresso-100 dark:bg-espresso-800 hover:bg-espresso-200 dark:hover:bg-espresso-700 transition">← Sebelumnya</button>` : '<span></span>'}
+              ${id < 9 ? `<button onclick="switchModule(${id + 1})" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amberwarm-600 text-white hover:bg-amberwarm-700 transition">Selanjutnya →</button>` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function switchModule(id) {
+      if (id < 1 || id > modules.length) return;
+      currentModule = id;
+      document.querySelectorAll('.module-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`modul-${id}`);
+      if (target) {
+        target.classList.add('active');
+        renderKaTeX(target);
+      }
+      // Update Mobile Header & Bottom Navigation Bar
+      const modObj = modules.find(m => m.id === id);
+      const mobileTitle = document.getElementById('mobileHeaderTitle');
+      if (mobileTitle && modObj) mobileTitle.textContent = `${modObj.id}. ${modObj.title}`;
+      const bottomLabel = document.getElementById('bottomNavLabel');
+      if (bottomLabel) bottomLabel.textContent = `Modul ${id} / ${modules.length}`;
+      const prevBtn = document.getElementById('bottomNavPrev');
+      const nextBtn = document.getElementById('bottomNavNext');
+      if (prevBtn) prevBtn.disabled = id <= 1;
+      if (nextBtn) nextBtn.disabled = id >= modules.length;
+
+      buildSidebar();
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleComplete(id) {
+      if (completedModules.includes(id)) {
+        completedModules = completedModules.filter(x => x !== id);
+      } else {
+        completedModules.push(id);
+      }
+      localStorage.setItem('stat_completed', JSON.stringify(completedModules));
+      buildSidebar();
+      buildFooters();
+    }
+
+    function toggleDetail(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) renderKaTeX(el);
+    }
+
+    // Mobile drawer
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    function openMobileMenu() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileMenu);
+    document.getElementById('mobileSearchBtn').addEventListener('click', () => {
+      openMobileMenu();
+      setTimeout(() => document.getElementById('searchInput').focus(), 220);
+    });
+    function closeMobileMenu() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Theme toggle
+    function applyTheme(theme) {
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      localStorage.setItem('stat_theme', theme);
+    }
+    const savedTheme = localStorage.getItem('stat_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+    ['themeToggleDesktop', 'themeToggleMobile'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      });
+    });
+
+    // Search
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    searchInput.addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) { searchResults.classList.add('hidden'); return; }
+      const matches = modules.filter(m => m.title.toLowerCase().includes(q) || m.keywords.includes(q));
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="p-3 text-xs text-espresso-500">Tidak ditemukan hasil untuk "${q}".</div>`;
+      } else {
+        searchResults.innerHTML = matches.map(m => `
+          <button onclick="switchModule(${m.id}); searchResults.classList.add('hidden'); searchInput.value='';" class="w-full text-left p-3 hover:bg-espresso-50 dark:hover:bg-espresso-800 transition">
+            <div class="text-xs font-bold text-amberwarm-600 dark:text-amber-400">Modul ${m.id}</div>
+            <div class="text-sm font-medium">${m.title}</div>
+          </button>
+        `).join('');
+      }
+      searchResults.classList.remove('hidden');
+    });
+
+    // Back to top visibility
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backToTop');
+      if (window.scrollY > 300) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    // =========================================================================
+    // 2. MODUL 2: SVG INTERACTIVE CHARTS (n = 50)
+    // =========================================================================
+    function renderMod2Chart(type) {
+      document.querySelectorAll('.m2-tab').forEach(b => {
+        b.className = 'm2-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800 text-espresso-700 dark:text-espresso-200';
+      });
+      document.getElementById(`btn-m2-${type}`).className = 'm2-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white';
+
+      const data = [
+        { label: '13-15', mid: 14, f: 6, cumLess: 6, cumMore: 50 },
+        { label: '16-18', mid: 17, f: 15, cumLess: 21, cumMore: 44 },
+        { label: '19-21', mid: 20, f: 7, cumLess: 28, cumMore: 29 },
+        { label: '22-24', mid: 23, f: 7, cumLess: 35, cumMore: 22 },
+        { label: '25-27', mid: 26, f: 11, cumLess: 46, cumMore: 15 },
+        { label: '28-30', mid: 29, f: 4, cumLess: 50, cumMore: 4 }
+      ];
+      const W = 560, H = 220, padL = 45, padB = 35, padT = 20, padR = 20;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#9ca3af" stroke-width="1.5"/>`;
+      svg += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#9ca3af" stroke-width="1.5"/>`;
+
+      if (type === 'histogram') {
+        const bw = plotW / data.length;
+        data.forEach((d, i) => {
+          const bh = (d.f / 18) * plotH;
+          const x = padL + i * bw;
+          const y = H - padB - bh;
+          svg += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="#D97706" fill-opacity="0.8" stroke="#FAF7F2" stroke-width="1.5"/>`;
+          svg += `<text x="${x + bw/2}" y="${y - 5}" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">${d.f}</text>`;
+          svg += `<text x="${x + bw/2}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor">${d.label}</text>`;
+        });
+        document.getElementById('mod2ChartCaption').textContent = 'Histogram menggunakan batang saling berimpit berdasarkan Batas Nyata (12,5 s.d. 30,5).';
+      } else if (type === 'poligon') {
+        const step = plotW / data.length;
+        let pts = '';
+        data.forEach((d, i) => {
+          const cx = padL + i * step + step/2;
+          const cy = H - padB - (d.f / 18) * plotH;
+          pts += `${cx},${cy} `;
+          svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#B45309"/>`;
+          svg += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">${d.f}</text>`;
+          svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor">x=${d.mid}</text>`;
+        });
+        svg += `<polyline fill="none" stroke="#D97706" stroke-width="2.5" points="${pts}"/>`;
+        document.getElementById('mod2ChartCaption').textContent = 'Poligon Frekuensi menghubungkan Titik Tengah (x_i) tiap kelas interval dengan garis lurus.';
+      } else {
+        const bounds = ['12,5', '15,5', '18,5', '21,5', '24,5', '27,5', '30,5'];
+        const less = [0, 6, 21, 28, 35, 46, 50];
+        const more = [50, 44, 29, 22, 15, 4, 0];
+        const step = plotW / (bounds.length - 1);
+        let pLess = '', pMore = '';
+        bounds.forEach((b, i) => {
+          const x = padL + i * step;
+          const yL = H - padB - (less[i] / 55) * plotH;
+          const yM = H - padB - (more[i] / 55) * plotH;
+          pLess += `${x},${yL} `;
+          pMore += `${x},${yM} `;
+          svg += `<circle cx="${x}" cy="${yL}" r="3.5" fill="#059669"/>`;
+          svg += `<circle cx="${x}" cy="${yM}" r="3.5" fill="#DC2626"/>`;
+          svg += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor">${b}</text>`;
+        });
+        svg += `<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${pLess}"/>`;
+        svg += `<polyline fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3" points="${pMore}"/>`;
+        svg += `<text x="${padL + 10}" y="${padT + 12}" font-size="11" fill="#059669" font-weight="bold">● Ogive Positif (Kurang Dari)</text>`;
+        svg += `<text x="${padL + 190}" y="${padT + 12}" font-size="11" fill="#DC2626" font-weight="bold">--- Ogive Negatif (Lebih Dari)</text>`;
+        document.getElementById('mod2ChartCaption').textContent = 'Ogive Positif (hijau) naik dari 0 ke 50; Ogive Negatif (merah) turun dari 50 ke 0. Titik perpotongannya menunjukkan posisi Median.';
+      }
+      svg += `</svg>`;
+      document.getElementById('mod2ChartContainer').innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 3. MODUL 4: KALKULATOR Z-SCORE & PEMBANDING
+    // =========================================================================
+    function calcZ() {
+      const xa = parseFloat(document.getElementById('z-xa').value) || 0;
+      const ma = parseFloat(document.getElementById('z-ma').value) || 0;
+      const sa = Math.max(0.001, parseFloat(document.getElementById('z-sa').value) || 1);
+      const xb = parseFloat(document.getElementById('z-xb').value) || 0;
+      const mb = parseFloat(document.getElementById('z-mb').value) || 0;
+      const sb = Math.max(0.001, parseFloat(document.getElementById('z-sb').value) || 1);
+
+      const za = (xa - ma) / sa, ta = 50 + 10 * za;
+      const zb = (xb - mb) / sb, tb = 50 + 10 * zb;
+
+      document.getElementById('res-za').textContent = (za >= 0 ? '+' : '') + za.toFixed(2);
+      document.getElementById('res-ta').textContent = ta.toFixed(2);
+      document.getElementById('res-zb').textContent = (zb >= 0 ? '+' : '') + zb.toFixed(2);
+      document.getElementById('res-tb').textContent = tb.toFixed(2);
+
+      const box = document.getElementById('z-compare-box');
+      if (Math.abs(za - zb) < 0.005) {
+        box.textContent = 'Prestasi relatif pada Mata Kuliah A dan Mata Kuliah B SETARA.';
+      } else if (za > zb) {
+        box.textContent = `Prestasi relatif lebih unggul di Mata Kuliah A (Z = ${za.toFixed(2)} > ${zb.toFixed(2)}).`;
+      } else {
+        box.textContent = `Prestasi relatif lebih unggul di Mata Kuliah B (Z = ${zb.toFixed(2)} > ${za.toFixed(2)}).`;
+      }
+    }
+
+    // =========================================================================
+    // 4. MODUL 5: SIMULATOR KURVA NORMAL
+    // =========================================================================
+    function normalCDF(z) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp(-z * z / 2);
+      let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+
+    function updateNormalSim() {
+      const mu = parseFloat(document.getElementById('norm-mu').value) || 0;
+      const sd = Math.max(0.1, parseFloat(document.getElementById('norm-sd').value) || 1);
+      const N = Math.max(1, parseFloat(document.getElementById('norm-n').value) || 100);
+      const type = document.getElementById('norm-type').value;
+      const a = parseFloat(document.getElementById('norm-a').value) || 0;
+      const b = parseFloat(document.getElementById('norm-b').value) || 0;
+
+      document.getElementById('norm-b-wrap').style.display = type === 'between' ? 'block' : 'none';
+
+      const za = (a - mu) / sd;
+      const zb = (b - mu) / sd;
+      let prob = 0, zText = '';
+
+      if (type === 'less') {
+        prob = normalCDF(za);
+        zText = `Z = ${za.toFixed(2)}`;
+      } else if (type === 'greater') {
+        prob = 1 - normalCDF(za);
+        zText = `Z = ${za.toFixed(2)}`;
+      } else {
+        const zLow = Math.min(za, zb), zHigh = Math.max(za, zb);
+        prob = normalCDF(zHigh) - normalCDF(zLow);
+        zText = `Z₁ = ${zLow.toFixed(2)}, Z₂ = ${zHigh.toFixed(2)}`;
+      }
+
+      document.getElementById('norm-res-z').textContent = zText;
+      document.getElementById('norm-res-p').textContent = `${prob.toFixed(4)} (${(prob * 100).toFixed(2)}%)`;
+      document.getElementById('norm-res-e').textContent = `≈ ${Math.round(prob * N)} dari ${N}`;
+
+      // Draw SVG Bell Curve
+      const W = 600, H = 220, base = 185;
+      const zToX = z => 300 + (z / 3.5) * 260;
+      const zToY = z => base - Math.exp(-0.5 * z * z) * 150;
+
+      let curvePath = `M ${zToX(-3.5)} ${zToY(-3.5)}`;
+      let shadePath = '';
+      const zStart = type === 'less' ? -3.5 : (type === 'greater' ? Math.max(-3.5, Math.min(3.5, za)) : Math.max(-3.5, Math.min(za, zb)));
+      const zEnd = type === 'less' ? Math.max(-3.5, Math.min(3.5, za)) : (type === 'greater' ? 3.5 : Math.min(3.5, Math.max(za, zb)));
+
+      for (let z = -3.5; z <= 3.5; z += 0.05) {
+        curvePath += ` L ${zToX(z).toFixed(1)} ${zToY(z).toFixed(1)}`;
+      }
+      if (zEnd > zStart) {
+        shadePath = `M ${zToX(zStart).toFixed(1)} ${base}`;
+        for (let z = zStart; z <= zEnd; z += 0.05) {
+          shadePath += ` L ${zToX(z).toFixed(1)} ${zToY(z).toFixed(1)}`;
+        }
+        shadePath += ` L ${zToX(zEnd).toFixed(1)} ${zToY(zEnd).toFixed(1)} L ${zToX(zEnd).toFixed(1)} ${base} Z`;
+      }
+
+      let svg = `<line x1="30" y1="${base}" x2="570" y2="${base}" stroke="#9ca3af" stroke-width="1.5"/>`;
+      svg += `<line x1="300" y1="25" x2="300" y2="${base}" stroke="#9ca3af" stroke-dasharray="4,3"/>`;
+      if (shadePath) svg += `<path d="${shadePath}" fill="#D97706" fill-opacity="0.45"/>`;
+      svg += `<path d="${curvePath}" fill="none" stroke="#92400E" stroke-width="2.5"/>`;
+      [-3,-2,-1,0,1,2,3].forEach(k => {
+        const x = zToX(k);
+        svg += `<line x1="${x}" y1="${base}" x2="${x}" y2="${base+5}" stroke="#9ca3af"/>`;
+        svg += `<text x="${x}" y="${base+18}" text-anchor="middle" font-size="10" fill="currentColor">${(mu + k*sd).toFixed(0)}</text>`;
+      });
+      svg += `<text x="300" y="${base+32}" text-anchor="middle" font-size="10" font-weight="bold" fill="#B45309">μ = ${mu}</text>`;
+      document.getElementById('normalSvg').innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 5. MODUL 6: SCATTER PLOT & REGRESI
+    // =========================================================================
+    function updateRegChart() {
+      const xPred = parseFloat(document.getElementById('reg-slider').value);
+      const yPred = 53 + 5 * xPred;
+      document.getElementById('reg-x-val').textContent = xPred;
+      document.getElementById('reg-y-val').textContent = yPred.toFixed(1);
+
+      const pts = [[2,60],[3,70],[5,78],[6,86],[9,96]];
+      const xMap = x => 55 + (x / 10.5) * 510;
+      const yMap = y => 245 - ((y - 50) / 60) * 215;
+
+      let svg = `<line x1="55" y1="25" x2="55" y2="245" stroke="#9ca3af" stroke-width="1.5"/>`;
+      svg += `<line x1="55" y1="245" x2="575" y2="245" stroke="#9ca3af" stroke-width="1.5"/>`;
+
+      // Regression line X=1 to X=10
+      svg += `<line x1="${xMap(1)}" y1="${yMap(58)}" x2="${xMap(10)}" y2="${yMap(103)}" stroke="#B45309" stroke-width="2.5"/>`;
+
+      // Actual points & residuals
+      pts.forEach(([x, y]) => {
+        const yh = 53 + 5 * x;
+        svg += `<line x1="${xMap(x)}" y1="${yMap(y)}" x2="${xMap(x)}" y2="${yMap(yh)}" stroke="#DC2626" stroke-dasharray="3,2" stroke-width="1.5"/>`;
+        svg += `<circle cx="${xMap(x)}" cy="${yMap(y)}" r="5" fill="#33241B"/>`;
+        svg += `<text x="${xMap(x)}" y="${yMap(y) - 9}" text-anchor="middle" font-size="10" fill="currentColor">(${x},${y})</text>`;
+      });
+
+      // Predicted point
+      svg += `<circle cx="${xMap(xPred)}" cy="${yMap(yPred)}" r="7" fill="#059669" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${xMap(xPred)}" y="${yMap(yPred) + 18}" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">Prediksi (${xPred}, ${yPred.toFixed(1)})</text>`;
+      svg += `<text x="315" y="272" text-anchor="middle" font-size="11" fill="currentColor">Lama Belajar, X (Jam)</text>`;
+      document.getElementById('regSvg').innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 6. MODUL 8: MATRIKS PEMILIHAN UJI STATISTIK
+    // =========================================================================
+    const matrixData = {
+      nominal: {
+        deskriptif: "Binomial Test atau Chi-Square ($\\chi^2$) One Sample",
+        'komp2-rel': "McNemar Test",
+        'komp2-ind': "Fisher Exact Probability atau Chi-Square ($\\chi^2$) Two Sample",
+        'kompk-ind': "Chi-Square ($\\chi^2$) for $k$ Samples",
+        asosiatif: "Contingency Coefficient $C$"
+      },
+      ordinal: {
+        deskriptif: "Run Test (Uji Kerandoman)",
+        'komp2-rel': "Sign Test atau Wilcoxon Matched-Pairs",
+        'komp2-ind': "Mann-Whitney U Test, Median Test, atau Kolmogorov-Smirnov 2 Sampel",
+        'kompk-ind': "Kruskal-Wallis One-Way ANOVA atau Median Extension",
+        asosiatif: "Spearman Rank Correlation ($r_s$) atau Kendall Tau"
+      },
+      interval: {
+        deskriptif: "One-Sample t-Test (Parametrik)",
+        'komp2-rel': "Paired Sample t-Test (Uji t Berpasangan)",
+        'komp2-ind': "Independent Sample t-Test (Uji $t$ jika homogen, Uji $t'$ jika tidak homogen)",
+        'kompk-ind': "One-Way ANOVA / Two-Way ANOVA",
+        asosiatif: "Pearson Product Moment ($r$), Regresi Linear, Korelasi Parsial/Ganda"
+      }
+    };
+    function updateTestMatrix() {
+      const s = document.getElementById('mat-skala').value;
+      const h = document.getElementById('mat-hipo').value;
+      const box = document.getElementById('mat-result');
+      box.innerHTML = `Rekomendasi Uji Statistik: <span class="text-amberwarm-700 dark:text-amber-400">${matrixData[s][h]}</span>`;
+      renderKaTeX(box);
+    }
+
+    // =========================================================================
+    // 7. MODUL 9: BANK RUMUS & KUIS INTERAKTIF
+    // =========================================================================
+    const formulas = [
+      { cat: 'deskriptif', name: 'Aturan Sturges', f: '$k = 1 + 3,3 \\log n$', use: 'Menentukan banyak kelas interval' },
+      { cat: 'deskriptif', name: 'Mean Berkelompok', f: '$\\bar{x} = \\frac{\\sum x_i f_i}{\\sum f_i}$', use: 'Rata-rata data berkelompok' },
+      { cat: 'deskriptif', name: 'Modus Berkelompok', f: '$Mo = b + p\\left(\\frac{b_1}{b_1+b_2}\\right)$', use: 'Nilai paling sering muncul' },
+      { cat: 'deskriptif', name: 'Median Berkelompok', f: '$Me = b + p\\left(\\frac{\\frac{1}{2}n - F}{f}\\right)$', use: 'Nilai tengah data berkelompok' },
+      { cat: 'deskriptif', name: 'Simpangan Baku Sampel', f: '$S = \\sqrt{\\frac{\\sum(x_i - \\bar{x})^2}{n-1}}$', use: 'Ukuran penyebaran sampel' },
+      { cat: 'zscore', name: 'Z-Score Sampel', f: '$Z = \\frac{X - \\bar{X}}{s}$', use: 'Standarisasi data sampel' },
+      { cat: 'zscore', name: 'Z-Score Populasi', f: '$Z = \\frac{X - \\mu}{\\sigma}$', use: 'Standarisasi data populasi' },
+      { cat: 'zscore', name: 'Nilai Mentah dari Z', f: '$X = \\bar{X} + Z \\cdot s$', use: 'Mengembalikan Z ke skor asli' },
+      { cat: 'zscore', name: 'Transformasi T-Score', f: '$T = 50 + 10Z$', use: 'Skor baku selalu positif' },
+      { cat: 'probabilitas', name: 'Distribusi Binomial', f: '$b(x;n,p) = \\binom{n}{x}p^x q^{n-x}$', use: 'Peluang $x$ sukses dari $n$ percobaan' },
+      { cat: 'probabilitas', name: 'Distribusi Hipergeometris', f: '$P(r) = \\frac{C^R_r \\cdot C^{N-R}_{n-r}}{C^N_n}$', use: 'Sampling tanpa pengembalian ($n \\ge 0,05N$)' },
+      { cat: 'probabilitas', name: 'Distribusi Poisson', f: '$P(x;\\mu) = \\frac{\\mu^x e^{-\\mu}}{x!}$', use: 'Kejadian jarang ($n>20, p<0,05$)' },
+      { cat: 'probabilitas', name: 'Peluang Normal Antara', f: '$P(a<X<b) = P(Z<z_2) - P(Z<z_1)$', use: 'Luas area di antara dua batas' },
+      { cat: 'regresi', name: 'Regresi Linear Sederhana', f: '$\\hat{Y} = a + bX$', use: 'Prediksi variabel terikat $Y$' },
+      { cat: 'regresi', name: 'Gradien Regresi (b)', f: '$b = \\frac{n\\sum XY - (\\sum X)(\\sum Y)}{n\\sum X^2 - (\\sum X)^2}$', use: 'Kemiringan garis regresi' },
+      { cat: 'regresi', name: 'Galat Baku Estimasi', f: '$S_e = \\sqrt{\\frac{\\sum(Y-\\hat{Y})^2}{n-2}}$', use: 'Rata-rata error prediksi regresi' },
+      { cat: 'regresi', name: 'Korelasi Pearson (r)', f: '$r = \\frac{\\sum xy}{\\sqrt{\\sum x^2 \\cdot \\sum y^2}}$', use: 'Keeratan hubungan interval/rasio' },
+    function filterFormulas(cat, btnEl = null) {
+      document.querySelectorAll('.f-btn').forEach(b => {
+        b.className = 'f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800';
+      });
+      if (btnEl) {
+        btnEl.className = 'f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white';
+      } else {
+        const firstBtn = document.querySelector('#formulaFilters .f-btn');
+        if (firstBtn) firstBtn.className = 'f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white';
+      }
+      const list = cat === 'all' ? formulas : formulas.filter(x => x.cat === cat);
+      const tbody = document.getElementById('formulaBody');
+      if (!tbody) return;
+      tbody.innerHTML = list.map(x => `
+        <tr>
+          <td class="uppercase text-xs font-bold text-amberwarm-600 dark:text-amber-400">${x.cat}</td>
+          <td class="font-semibold">${x.name}</td>
+          <td>${x.f}</td>
+          <td class="text-xs text-espresso-600 dark:text-espresso-300">${x.use}</td>
+        </tr>
+      `).join('');
+      renderKaTeX(tbody);
+    }
+
+    const quizData = [
+      { q: "Skala pengukuran yang memiliki jarak sama tetapi TIDAK mempunyai titik nol mutlak (contoh: suhu Celcius) adalah...", opts: ["Nominal", "Ordinal", "Interval", "Rasio"], ans: 2, exp: "Skala Interval memiliki kategori, urutan, dan jarak sama, tetapi tidak punya nol mutlak." },
+      { q: "Berdasarkan aturan pembulatan baku statistika, hasil pembulatan $38,50$ ke bilangan bulat terdekat adalah...", opts: ["39", "38", "38,5", "40"], ans: 1, exp: "Aturan genap-ganjil: angka 5 diikuti nol belaka dibulatkan tetap karena 8 adalah bilangan genap." },
+      { q: "Nilai dari $\\sum_{k=1}^{6} (3k - k^2)$ adalah...", opts: ["28", "-28", "63", "-91"], ans: 1, exp: "$3\\left(\\frac{6\\cdot 7}{2}\\right) - \\frac{6\\cdot 7\\cdot 13}{6} = 63 - 91 = -28$." },
+      { q: "Pada tabel distribusi frekuensi, grafik yang dibuat dengan menghubungkan titik tengah ($x_i$) tiap kelas interval disebut...", opts: ["Histogram", "Poligon Frekuensi", "Ogive Positif", "Diagram Lingkaran"], ans: 1, exp: "Poligon menghubungkan titik tengah kelas, sedangkan Histogram memakai batas nyata dan Ogive memakai frekuensi kumulatif." },
+      { q: "Jumlah simpangan setiap data terhadap rata-ratanya, $\\sum (x_i - \\bar{x})$, selalu bernilai...", opts: ["1", "Sama dengan varians", "0", "Negatif"], ans: 2, exp: "Sifat ke-5 rata-rata: simpangan positif dan negatif selalu saling meniadakan sehingga jumlahnya tepat 0." },
+      { q: "Jika nilai Kalkulus = 82 ($\\mu=75, \\sigma=7$) dan Statistika = 78 ($\\mu=68, \\sigma=5$), manakah prestasi relatif yang lebih baik?", opts: ["Kalkulus ($Z=+1,00$)", "Statistika ($Z=+2,00$)", "Keduanya sama", "Tidak dapat dibandingkan"], ans: 1, exp: "Statistika memiliki $Z = \\frac{78-68}{5} = +2,00$, lebih tinggi dari Kalkulus ($Z = +1,00$)." },
+      { q: "Menurut Aturan Empiris Distribusi Normal, persentase data yang berada dalam rentang $\\mu \\pm 2\\sigma$ adalah sekitar...", opts: ["68%", "95%", "99,7%", "50%"], ans: 1, exp: "Aturan Empiris: $\\mu\\pm 1\\sigma \\approx 68\\%$, $\\mu\\pm 2\\sigma \\approx 95\\%$, $\\mu\\pm 3\\sigma \\approx 99,7\\%$." },
+      { q: "Jika persamaan regresi $\\hat{Y} = 53 + 5X$ dan $r = +0,983$, maka Koefisien Determinasi ($R^2$) sebesar $96,65\\%$ berarti...", opts: ["96,65% variasi $Y$ dijelaskan oleh $X$", "96,65% data tidak normal", "Error prediksi sebesar 96,65 poin", "Jika $X=0$ maka $Y=96,65$"], ans: 0, exp: "$R^2$ menunjukkan proporsi variasi variabel terikat $Y$ yang mampu dijelaskan oleh variabel bebas $X$." },
+      { q: "Jika dalam uji perbedaan dua rata-rata salah satu kelompok data TIDAK berdistribusi normal, maka uji yang tepat adalah...", opts: ["Independent t-Test", "Uji $t'$", "Uji Mann-Whitney U", "Uji Bartlett"], ans: 2, exp: "Jika asumsi normalitas tidak terpenuhi, gunakan statistika non-parametrik yaitu Uji Mann-Whitney U." },
+      { q: "Output Mann-Whitney menunjukkan <code>Asymp. Sig. (2-tailed) = 1,09E-08</code> pada $\\alpha = 0,05$. Keputusan statistik yang benar adalah...", opts: ["Terima $H_0$ karena $1,09 > 0,05$", "Tolak $H_0$ karena $1,09 \\times 10^{-8} < 0,05$", "Data homogen", "Uji tidak valid"], ans: 1, exp: "$1,09\\text{E-}08 = 0,0000000109 < 0,05$, sehingga $H_0$ ditolak (ada perbedaan signifikan)." }
+    ];
+
+    function buildQuiz() {
+      const c = document.getElementById('quizContainer');
+      if (!c) return;
+      c.innerHTML = quizData.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3" id="q-card-${idx}">
+          <p class="font-semibold text-sm">${idx + 1}. ${item.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-sm">
+            ${item.opts.map((opt, oi) => `
+              <label class="min-h-[44px] flex items-center gap-2.5 p-2.5 rounded-lg bg-white dark:bg-espresso-900 border border-espresso-200 dark:border-espresso-800 cursor-pointer hover:border-amberwarm-500 transition">
+                <input type="radio" name="q-${idx}" value="${oi}" class="accent-amber-600"/>
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="q-exp-${idx}" class="hidden text-xs p-3 rounded-lg"></div>
+        </div>
+      `).join('');
+      renderKaTeX(c);
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q-${idx}"]:checked`);
+        const expEl = document.getElementById(`q-exp-${idx}`);
+        if (!expEl) return;
+        expEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900', 'dark:bg-emerald-900/40', 'dark:text-emerald-200', 'dark:bg-red-900/40', 'dark:text-red-200');
+        if (chosen && parseInt(chosen.value) === item.ans) {
+          score++;
+          expEl.classList.add('bg-emerald-100', 'text-emerald-900', 'dark:bg-emerald-900/40', 'dark:text-emerald-200');
+          expEl.innerHTML = `<strong>✓ Benar!</strong> ${item.exp}`;
+        } else {
+          expEl.classList.add('bg-red-100', 'text-red-900', 'dark:bg-red-900/40', 'dark:text-red-200');
+          expEl.innerHTML = `<strong>✗ Kurang Tepat.</strong> Jawaban benar: <em>${item.opts[item.ans]}</em>. ${item.exp}`;
+        }
+        renderKaTeX(expEl);
+      });
+      const box = document.getElementById('quizScoreBox');
+      if (box) {
+        box.classList.remove('hidden');
+        box.textContent = `Skor Anda: ${score} / ${quizData.length} (${score * 10} poin)`;
+      }
+    }
+
+    function resetQuiz() {
+      const box = document.getElementById('quizScoreBox');
+      if (box) box.classList.add('hidden');
+      buildQuiz();
+    }
+
+    // =========================================================================
+    // MOBILE TABLE SCROLL ENHANCER
+    // =========================================================================
+    function enhanceMobileTables() {
+      document.querySelectorAll('.overflow-x-auto').forEach(wrapper => {
+        if (wrapper.querySelector('.stat-table')) {
+          wrapper.classList.add('table-responsive');
+          if (!wrapper.previousElementSibling || !wrapper.previousElementSibling.classList.contains('mobile-scroll-hint')) {
+            const hint = document.createElement('div');
+            hint.className = 'mobile-scroll-hint sm:hidden flex items-center justify-end gap-1 text-[11px] font-medium text-amberwarm-600 dark:text-amber-400 mb-1';
+            hint.innerHTML = '<span>Geser tabel ke samping</span><span>→</span>';
+            wrapper.parentNode.insertBefore(hint, wrapper);
+          }
+        }
+      });
+    }
+
+    // Expose functions globally for inline handlers and preview sandboxes
+    Object.assign(window, {
+      buildSidebar,
+      buildFooters,
+      switchModule,
+      toggleComplete,
+      toggleDetail,
+      openMobileMenu,
+      closeMobileMenu,
+      renderMod2Chart,
+      calcZ,
+      updateNormalSim,
+      updateRegChart,
+      updateTestMatrix,
+      filterFormulas,
+      buildQuiz,
+      gradeQuiz,
+      resetQuiz,
+      enhanceMobileTables
+    });
+
+    // =========================================================================
+    // INIT ON WINDOW LOAD
+    // =========================================================================
+    function initPortal() {
+      try {
+        buildSidebar();
+        buildFooters();
+        enhanceMobileTables();
+        renderMod2Chart('histogram');
+        calcZ();
+        updateNormalSim();
+        updateRegChart();
+        updateTestMatrix();
+        filterFormulas('all');
+        buildQuiz();
+        switchModule(1);
+        setTimeout(() => renderKaTeX(document.body), 150);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initPortal);
+    } else {
+      initPortal();
+    }
+  </script>
+</body>
+</html>
