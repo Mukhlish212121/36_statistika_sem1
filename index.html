@@ -54,12 +54,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
   <style>
-    /* Prevent accidental horizontal scroll on mobile */
-    html, body {
-      overflow-x: hidden;
-      max-width: 100vw;
-    }
-
     /* Custom scrollbar & smooth transitions */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -77,26 +71,14 @@
     .katex-display {
       overflow-x: auto;
       overflow-y: hidden;
-      max-width: 100%;
-      padding: 8px 0;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Mobile-friendly responsive table container */
-    .table-responsive {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      max-width: 100%;
+      padding: 0.5rem 0;
     }
 
     /* Styled academic tables */
     .stat-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.875rem;
-    }
-    @media (min-width: 640px) {
-      .stat-table { font-size: 0.9rem; }
+      font-size: 0.9rem;
     }
     .stat-table th {
       background-color: #F3ECE2;
@@ -130,24 +112,16 @@
 </head>
 <body class="bg-espresso-50 text-espresso-900 dark:bg-espresso-950 dark:text-espresso-100 font-sans antialiased transition-colors duration-200">
 
-  <!-- Mobile Header (< 1024px) -->
-  <header class="lg:hidden sticky top-0 z-30 bg-white/95 dark:bg-espresso-900/95 backdrop-blur border-b border-espresso-200 dark:border-espresso-800 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
-    <button id="mobileMenuBtn" class="w-11 h-11 shrink-0 flex items-center justify-center rounded-xl text-espresso-800 dark:text-espresso-100 hover:bg-espresso-100 dark:hover:bg-espresso-800 active:scale-95 transition" aria-label="Buka Menu">
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-espresso-900/90 backdrop-blur border-b border-espresso-200 dark:border-espresso-800 px-4 py-3 flex items-center justify-between">
+    <button id="mobileMenuBtn" class="p-2 rounded-lg text-espresso-800 dark:text-espresso-100 hover:bg-espresso-100 dark:hover:bg-espresso-800" aria-label="Buka Menu">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <div class="min-w-0 flex-1 text-center">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-amberwarm-600 dark:text-amber-400 leading-none">Statistika Dasar</div>
-      <div id="mobileHeaderTitle" class="font-serif font-bold text-sm text-espresso-900 dark:text-white truncate mt-0.5">1. Pengantar, Skala Data &amp; Sigma</div>
-    </div>
-    <div class="flex items-center gap-1 shrink-0">
-      <button id="mobileSearchBtn" class="w-11 h-11 flex items-center justify-center rounded-xl text-espresso-700 dark:text-espresso-200 hover:bg-espresso-100 dark:hover:bg-espresso-800 active:scale-95 transition" aria-label="Pencarian Cepat">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      </button>
-      <button id="themeToggleMobile" class="w-11 h-11 flex items-center justify-center rounded-xl text-espresso-700 dark:text-amber-400 hover:bg-espresso-100 dark:hover:bg-espresso-800 active:scale-95 transition" aria-label="Ganti Tema">
-        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-    </div>
+    <div class="font-serif font-bold text-base text-espresso-900 dark:text-amber-400">Statistika Dasar</div>
+    <button id="themeToggleMobile" class="p-2 rounded-lg text-espresso-700 dark:text-amber-400 hover:bg-espresso-100 dark:hover:bg-espresso-800" aria-label="Ganti Tema">
+      <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
   </header>
 
   <!-- Mobile Drawer Backdrop -->
@@ -166,7 +140,7 @@
           <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button onclick="closeMobileMenu()" class="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl text-espresso-600 dark:text-espresso-300 hover:bg-espresso-100 dark:hover:bg-espresso-800" aria-label="Tutup Menu">
+        <button onclick="closeMobileMenu()" class="lg:hidden p-2 rounded-lg text-espresso-600 dark:text-espresso-300">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -198,7 +172,7 @@
     </aside>
 
     <!-- Main Content Area -->
-    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 pt-6 pb-28 lg:py-10">
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-8 lg:py-10">
       <div class="max-w-4xl mx-auto">
 
         <!-- ========================================================= -->
@@ -657,10 +631,10 @@
               <!-- Mata Kuliah A -->
               <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3">
                 <h4 class="font-bold text-sm text-amberwarm-700 dark:text-amber-400">Mata Kuliah A (Contoh: Kalkulus)</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <label class="font-medium">Nilai ($X$)<input id="z-xa" type="number" value="82" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
-                  <label class="font-medium">Rata-rata ($\mu$)<input id="z-ma" type="number" value="75" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
-                  <label class="font-medium">Simp. Baku ($\sigma$)<input id="z-sa" type="number" value="7" step="0.1" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <label>Nilai ($X$)<input id="z-xa" type="number" value="82" oninput="calcZ()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label>Rata-rata ($\mu$)<input id="z-ma" type="number" value="75" oninput="calcZ()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label>Simp. Baku ($\sigma$)<input id="z-sa" type="number" value="7" step="0.1" oninput="calcZ()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t border-espresso-200 dark:border-espresso-800 text-sm">
                   <span>Z-Score: <strong id="res-za" class="text-amberwarm-700 dark:text-amber-400">+1.00</strong></span>
@@ -670,10 +644,10 @@
               <!-- Mata Kuliah B -->
               <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3">
                 <h4 class="font-bold text-sm text-amberwarm-700 dark:text-amber-400">Mata Kuliah B (Contoh: Statistika)</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <label class="font-medium">Nilai ($X$)<input id="z-xb" type="number" value="78" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
-                  <label class="font-medium">Rata-rata ($\mu$)<input id="z-mb" type="number" value="68" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
-                  <label class="font-medium">Simp. Baku ($\sigma$)<input id="z-sb" type="number" value="5" step="0.1" oninput="calcZ()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <label>Nilai ($X$)<input id="z-xb" type="number" value="78" oninput="calcZ()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label>Rata-rata ($\mu$)<input id="z-mb" type="number" value="68" oninput="calcZ()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
+                  <label>Simp. Baku ($\sigma$)<input id="z-sb" type="number" value="5" step="0.1" oninput="calcZ()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-white dark:bg-espresso-900"/></label>
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t border-espresso-200 dark:border-espresso-800 text-sm">
                   <span>Z-Score: <strong id="res-zb" class="text-amberwarm-700 dark:text-amber-400">+2.00</strong></span>
@@ -759,21 +733,21 @@
           <!-- 5.3 Simulator Kurva Normal Interaktif -->
           <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-5">
             <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">5.3 Simulator Kurva Distribusi Normal Interaktif</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
-              <label class="font-semibold">Rata-rata ($\mu$)<input id="norm-mu" type="number" value="75" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
-              <label class="font-semibold">Simp. Baku ($\sigma$)<input id="norm-sd" type="number" value="10" min="0.1" step="0.5" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
-              <label class="font-semibold">Populasi ($N$)<input id="norm-n" type="number" value="200" min="1" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
-              <label class="font-semibold sm:col-span-2">Tipe Peluang
-                <select id="norm-type" onchange="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <label class="font-semibold">Rata-rata ($\mu$)<input id="norm-mu" type="number" value="75" oninput="updateNormalSim()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label class="font-semibold">Simp. Baku ($\sigma$)<input id="norm-sd" type="number" value="10" min="0.1" step="0.5" oninput="updateNormalSim()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label class="font-semibold">Populasi ($N$)<input id="norm-n" type="number" value="200" min="1" oninput="updateNormalSim()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label class="font-semibold col-span-2">Tipe Peluang
+                <select id="norm-type" onchange="updateNormalSim()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950">
                   <option value="between">Antara: P(a &lt; X &lt; b)</option>
                   <option value="less">Kurang dari: P(X &lt; a)</option>
                   <option value="greater">Lebih dari: P(X &gt; a)</option>
                 </select>
               </label>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label class="font-semibold">Batas $a$<input id="norm-a" type="number" value="70" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
-              <label id="norm-b-wrap" class="font-semibold">Batas $b$<input id="norm-b" type="number" value="90" oninput="updateNormalSim()" class="mt-1 w-full min-h-[44px] px-3 py-2 text-sm rounded-xl border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <label class="font-semibold">Batas $a$<input id="norm-a" type="number" value="70" oninput="updateNormalSim()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
+              <label id="norm-b-wrap" class="font-semibold">Batas $b$<input id="norm-b" type="number" value="90" oninput="updateNormalSim()" class="mt-1 w-full p-2 rounded-lg border border-espresso-300 dark:border-espresso-700 bg-espresso-50 dark:bg-espresso-950"/></label>
             </div>
 
             <div class="w-full bg-espresso-50 dark:bg-espresso-950 rounded-xl p-3 border border-espresso-200 dark:border-espresso-800">
@@ -1055,12 +1029,12 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">9.1 Bank Rumus Statistika Dasar</h3>
               <div class="flex flex-wrap gap-1.5" id="formulaFilters">
-                <button onclick="filterFormulas('all', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white">Semua</button>
-                <button onclick="filterFormulas('deskriptif', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Deskriptif</button>
-                <button onclick="filterFormulas('zscore', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Z-Score</button>
-                <button onclick="filterFormulas('probabilitas', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Probabilitas</button>
-                <button onclick="filterFormulas('regresi', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Regresi &amp; Korelasi</button>
-                <button onclick="filterFormulas('inferensial', this)" class="f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Inferensial</button>
+                <button onclick="filterFormulas('all')" class="f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white">Semua</button>
+                <button onclick="filterFormulas('deskriptif')" class="f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Deskriptif</button>
+                <button onclick="filterFormulas('zscore')" class="f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Z-Score</button>
+                <button onclick="filterFormulas('probabilitas')" class="f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Probabilitas</button>
+                <button onclick="filterFormulas('regresi')" class="f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Regresi &amp; Korelasi</button>
+                <button onclick="filterFormulas('inferensial')" class="f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800">Inferensial</button>
               </div>
             </div>
             <div class="overflow-x-auto rounded-xl border border-espresso-200 dark:border-espresso-800">
@@ -1077,14 +1051,14 @@
 
           <!-- 9.2 Kuis Interaktif -->
           <div class="bg-white dark:bg-espresso-900 rounded-2xl p-6 sm:p-8 border border-espresso-200 dark:border-espresso-800 shadow-sm space-y-6">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center justify-between">
               <h3 class="font-serif text-xl font-bold text-espresso-900 dark:text-amber-400">9.2 Kuis Latihan Interaktif (10 Soal)</h3>
-              <button onclick="resetQuiz()" class="min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-xl bg-espresso-100 dark:bg-espresso-800 hover:bg-espresso-200 dark:hover:bg-espresso-700 transition">Ulangi Kuis</button>
+              <button onclick="resetQuiz()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-espresso-100 dark:bg-espresso-800 hover:bg-espresso-200 dark:hover:bg-espresso-700">Ulangi Kuis</button>
             </div>
-            <div id="quizContainer" class="space-y-4"></div>
-            <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
-              <button onclick="gradeQuiz()" class="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-amberwarm-600 text-white font-semibold text-sm hover:bg-amberwarm-700 active:scale-95 transition shadow-sm">Periksa Jawaban</button>
-              <div id="quizScoreBox" class="hidden w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amberwarm-700 dark:text-amber-300 font-bold text-sm text-center"></div>
+            <div id="quizContainer" class="space-y-6"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-espresso-200 dark:border-espresso-800">
+              <button onclick="gradeQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amberwarm-600 hover:bg-amberwarm-700 text-white font-bold shadow transition">Periksa Jawaban &amp; Lihat Skor</button>
+              <div id="quizScoreBox" class="hidden text-lg font-bold text-amberwarm-700 dark:text-amber-400"></div>
             </div>
           </div>
 
@@ -1095,22 +1069,8 @@
     </main>
   </div>
 
-  <!-- Mobile Fixed Bottom Navigation Bar (< 1024px) -->
-  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-espresso-900/95 backdrop-blur border-t border-espresso-200 dark:border-espresso-800 px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-    <button id="bottomNavPrev" onclick="switchModule(currentModule - 1)" class="min-h-[44px] px-3.5 rounded-xl text-xs font-bold bg-espresso-100 dark:bg-espresso-800 text-espresso-800 dark:text-espresso-100 disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition flex items-center gap-1">
-      <span>←</span><span>Seb.</span>
-    </button>
-    <button onclick="openMobileMenu()" class="min-h-[44px] flex-1 px-3 rounded-xl text-xs font-bold bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-700 text-espresso-800 dark:text-amber-400 active:scale-95 transition flex items-center justify-center gap-1.5">
-      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
-      <span id="bottomNavLabel">Modul 1 / 9</span>
-    </button>
-    <button id="bottomNavNext" onclick="switchModule(currentModule + 1)" class="min-h-[44px] px-3.5 rounded-xl text-xs font-bold bg-amberwarm-600 text-white disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition flex items-center gap-1">
-      <span>Lanjut</span><span>→</span>
-    </button>
-  </nav>
-
   <!-- Back to Top Button -->
-  <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 w-11 h-11 flex items-center justify-center rounded-full bg-amberwarm-600 text-white shadow-lg hover:bg-amberwarm-700 transition opacity-0 pointer-events-none z-30" aria-label="Kembali ke Atas">
+  <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-6 right-6 p-3 rounded-full bg-amberwarm-600 text-white shadow-lg hover:bg-amberwarm-700 transition opacity-0 pointer-events-none z-40" aria-label="Kembali ke Atas">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
   </button>
 
@@ -1194,7 +1154,6 @@
     }
 
     function switchModule(id) {
-      if (id < 1 || id > modules.length) return;
       currentModule = id;
       document.querySelectorAll('.module-section').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(`modul-${id}`);
@@ -1202,17 +1161,6 @@
         target.classList.add('active');
         renderKaTeX(target);
       }
-      // Update Mobile Header & Bottom Navigation Bar
-      const modObj = modules.find(m => m.id === id);
-      const mobileTitle = document.getElementById('mobileHeaderTitle');
-      if (mobileTitle && modObj) mobileTitle.textContent = `${modObj.id}. ${modObj.title}`;
-      const bottomLabel = document.getElementById('bottomNavLabel');
-      if (bottomLabel) bottomLabel.textContent = `Modul ${id} / ${modules.length}`;
-      const prevBtn = document.getElementById('bottomNavPrev');
-      const nextBtn = document.getElementById('bottomNavNext');
-      if (prevBtn) prevBtn.disabled = id <= 1;
-      if (nextBtn) nextBtn.disabled = id >= modules.length;
-
       buildSidebar();
       closeMobileMenu();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1238,20 +1186,13 @@
     // Mobile drawer
     const sidebar = document.getElementById('sidebar');
     const backdrop = document.getElementById('sidebarBackdrop');
-    function openMobileMenu() {
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       sidebar.classList.remove('-translate-x-full');
       backdrop.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileMenu);
-    document.getElementById('mobileSearchBtn').addEventListener('click', () => {
-      openMobileMenu();
-      setTimeout(() => document.getElementById('searchInput').focus(), 220);
     });
     function closeMobileMenu() {
       sidebar.classList.add('-translate-x-full');
       backdrop.classList.add('hidden');
-      document.body.style.overflow = '';
     }
 
     // Theme toggle
@@ -1563,19 +1504,19 @@
       { cat: 'regresi', name: 'Gradien Regresi (b)', f: '$b = \\frac{n\\sum XY - (\\sum X)(\\sum Y)}{n\\sum X^2 - (\\sum X)^2}$', use: 'Kemiringan garis regresi' },
       { cat: 'regresi', name: 'Galat Baku Estimasi', f: '$S_e = \\sqrt{\\frac{\\sum(Y-\\hat{Y})^2}{n-2}}$', use: 'Rata-rata error prediksi regresi' },
       { cat: 'regresi', name: 'Korelasi Pearson (r)', f: '$r = \\frac{\\sum xy}{\\sqrt{\\sum x^2 \\cdot \\sum y^2}}$', use: 'Keeratan hubungan interval/rasio' },
-    function filterFormulas(cat, btnEl = null) {
-      document.querySelectorAll('.f-btn').forEach(b => {
-        b.className = 'f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800';
-      });
-      if (btnEl) {
-        btnEl.className = 'f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white';
-      } else {
-        const firstBtn = document.querySelector('#formulaFilters .f-btn');
-        if (firstBtn) firstBtn.className = 'f-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white';
-      }
+      { cat: 'regresi', name: 'Koefisien Determinasi', f: '$R^2 = r^2 \\times 100\\%$', use: 'Persentase kontribusi $X$ ke $Y$' },
+      { cat: 'regresi', name: 'Rank Spearman', f: '$r_s = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$', use: 'Korelasi data ordinal/peringkat' },
+      { cat: 'inferensial', name: 'Uji-t Signifikansi r', f: '$t = \\frac{r\\sqrt{n-2}}{\\sqrt{1-r^2}}$', use: 'Uji signifikansi korelasi' },
+      { cat: 'inferensial', name: 'Chi-Square Normalitas', f: '$X^2 = \\sum\\frac{(O_i - E_i)^2}{E_i}$', use: 'Uji normalitas data berkelompok' },
+      { cat: 'inferensial', name: 'Uji F Homogenitas', f: '$F = \\frac{S^2_{\\text{besar}}}{S^2_{\\text{kecil}}}$', use: 'Homogenitas varians 2 kelompok' },
+      { cat: 'inferensial', name: 'Paired Sample t-Test', f: '$t = \\frac{\\sum d_i}{\\sqrt{\\frac{N\\sum d_i^2 - (\\sum d_i)^2}{N-1}}}$', use: 'Uji beda pre-test & post-test' }
+    ];
+
+    function filterFormulas(cat) {
+      document.querySelectorAll('.f-btn').forEach(b => b.className = 'f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-espresso-100 dark:bg-espresso-800');
+      event?.target && (event.target.className = 'f-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amberwarm-600 text-white');
       const list = cat === 'all' ? formulas : formulas.filter(x => x.cat === cat);
       const tbody = document.getElementById('formulaBody');
-      if (!tbody) return;
       tbody.innerHTML = list.map(x => `
         <tr>
           <td class="uppercase text-xs font-bold text-amberwarm-600 dark:text-amber-400">${x.cat}</td>
@@ -1602,13 +1543,12 @@
 
     function buildQuiz() {
       const c = document.getElementById('quizContainer');
-      if (!c) return;
       c.innerHTML = quizData.map((item, idx) => `
         <div class="p-4 rounded-xl bg-espresso-50 dark:bg-espresso-950 border border-espresso-200 dark:border-espresso-800 space-y-3" id="q-card-${idx}">
           <p class="font-semibold text-sm">${idx + 1}. ${item.q}</p>
           <div class="grid sm:grid-cols-2 gap-2 text-sm">
             ${item.opts.map((opt, oi) => `
-              <label class="min-h-[44px] flex items-center gap-2.5 p-2.5 rounded-lg bg-white dark:bg-espresso-900 border border-espresso-200 dark:border-espresso-800 cursor-pointer hover:border-amberwarm-500 transition">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white dark:bg-espresso-900 border border-espresso-200 dark:border-espresso-800 cursor-pointer hover:border-amberwarm-500 transition">
                 <input type="radio" name="q-${idx}" value="${oi}" class="accent-amber-600"/>
                 <span>${opt}</span>
               </label>
@@ -1625,7 +1565,6 @@
       quizData.forEach((item, idx) => {
         const chosen = document.querySelector(`input[name="q-${idx}"]:checked`);
         const expEl = document.getElementById(`q-exp-${idx}`);
-        if (!expEl) return;
         expEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900', 'dark:bg-emerald-900/40', 'dark:text-emerald-200', 'dark:bg-red-900/40', 'dark:text-red-200');
         if (chosen && parseInt(chosen.value) === item.ans) {
           score++;
@@ -1638,83 +1577,30 @@
         renderKaTeX(expEl);
       });
       const box = document.getElementById('quizScoreBox');
-      if (box) {
-        box.classList.remove('hidden');
-        box.textContent = `Skor Anda: ${score} / ${quizData.length} (${score * 10} poin)`;
-      }
+      box.classList.remove('hidden');
+      box.textContent = `Skor Anda: ${score} / ${quizData.length} (${score * 10} poin)`;
     }
 
     function resetQuiz() {
-      const box = document.getElementById('quizScoreBox');
-      if (box) box.classList.add('hidden');
+      document.getElementById('quizScoreBox').classList.add('hidden');
       buildQuiz();
     }
 
     // =========================================================================
-    // MOBILE TABLE SCROLL ENHANCER
-    // =========================================================================
-    function enhanceMobileTables() {
-      document.querySelectorAll('.overflow-x-auto').forEach(wrapper => {
-        if (wrapper.querySelector('.stat-table')) {
-          wrapper.classList.add('table-responsive');
-          if (!wrapper.previousElementSibling || !wrapper.previousElementSibling.classList.contains('mobile-scroll-hint')) {
-            const hint = document.createElement('div');
-            hint.className = 'mobile-scroll-hint sm:hidden flex items-center justify-end gap-1 text-[11px] font-medium text-amberwarm-600 dark:text-amber-400 mb-1';
-            hint.innerHTML = '<span>Geser tabel ke samping</span><span>→</span>';
-            wrapper.parentNode.insertBefore(hint, wrapper);
-          }
-        }
-      });
-    }
-
-    // Expose functions globally for inline handlers and preview sandboxes
-    Object.assign(window, {
-      buildSidebar,
-      buildFooters,
-      switchModule,
-      toggleComplete,
-      toggleDetail,
-      openMobileMenu,
-      closeMobileMenu,
-      renderMod2Chart,
-      calcZ,
-      updateNormalSim,
-      updateRegChart,
-      updateTestMatrix,
-      filterFormulas,
-      buildQuiz,
-      gradeQuiz,
-      resetQuiz,
-      enhanceMobileTables
-    });
-
-    // =========================================================================
     // INIT ON WINDOW LOAD
     // =========================================================================
-    function initPortal() {
-      try {
-        buildSidebar();
-        buildFooters();
-        enhanceMobileTables();
-        renderMod2Chart('histogram');
-        calcZ();
-        updateNormalSim();
-        updateRegChart();
-        updateTestMatrix();
-        filterFormulas('all');
-        buildQuiz();
-        switchModule(1);
-        setTimeout(() => renderKaTeX(document.body), 150);
-      } catch (err) {
-        console.error('Initialization error:', err);
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', initPortal);
-    } else {
-      initPortal();
-    }
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSidebar();
+      buildFooters();
+      renderMod2Chart('histogram');
+      calcZ();
+      updateNormalSim();
+      updateRegChart();
+      updateTestMatrix();
+      filterFormulas('all');
+      buildQuiz();
+      setTimeout(() => renderKaTeX(document.body), 150);
+    });
   </script>
 </body>
 </html>
